@@ -466,9 +466,9 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     while (n && n !== document.body) { n = n.parentElement; if (n && n.querySelector('iframe[src*="widget/booking"]')) { bloco = /Pedido aceite/i.test(n.textContent) ? null : n; break; } }
     if (bloco) {
       var novo = document.createElement('div');
-      novo.style.cssText = 'max-width:620px;margin:10px auto 90px;padding:0 20px;text-align:center';
+      novo.style.cssText = 'max-width:480px;margin:0 auto 80px;padding:0 20px;text-align:center';
       novo.innerHTML = '<img class="vl-capa" src="' + G[0] + '" alt="Capa do guia" style="transform:none">'
-        + '<a class="vl-bob" href="' + G[1] + '" style="margin:44px auto 0;max-width:460px">Descarregar o guia grátis ↓</a>';
+        + '<a class="vl-bob" href="' + G[1] + '" style="margin:34px auto 0;max-width:460px">Descarregar o guia grátis ↓</a>';
       bloco.parentNode.insertBefore(novo, bloco);
       bloco.style.display = 'none';
     }
