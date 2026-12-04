@@ -150,8 +150,8 @@ body.fim .veu{opacity:.96}
 
 
 /* PRESENTES para quem fica de fora (Tiago 04/12: "mesmo rejeitadas têm de ficar uplifted, dar-lhes algo") */
-.presentes{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;width:100%;max-width:1060px;margin:6px 0 50px}
-.presente{display:flex;flex-direction:column;align-items:center;gap:22px;text-decoration:none;color:var(--branco);opacity:0;transform:translateY(34px)}
+.presentes{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;width:100%;max-width:1100px;margin:24px 0 64px}
+.presente{display:flex;flex-direction:column;align-items:center;gap:20px;text-decoration:none;color:var(--branco);opacity:0;transform:translateY(34px)}
 .ecra.ativo .presente{animation:entraPresente .8s cubic-bezier(.2,.8,.2,1) .25s forwards}
 .ecra.ativo .presente:nth-child(2){animation-delay:.45s}.ecra.ativo .presente:nth-child(3){animation-delay:.65s}
 @keyframes entraPresente{to{opacity:1;transform:none}}
@@ -164,12 +164,12 @@ body.fim .veu{opacity:.96}
 .presente:hover .capa{transform:rotateY(0) rotateX(0) scale(1.04)}
 @keyframes flutuaLivro{0%,100%{translate:0 0}50%{translate:0 -12px}}
 @keyframes brilhoLivro{0%,70%{left:-60%}88%,100%{left:140%}}
-.presente .ptexto{font-size:17px;line-height:1.45;text-align:center;max-width:300px;color:var(--suave)}
+.presente .ptexto{font-size:17px;line-height:1.5;text-align:center;max-width:300px;color:var(--suave);margin-top:34px}
 .presente .descarregar{font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--laranja);border-bottom:2px solid var(--laranja);padding-bottom:3px}
 .presente .descarregar .seta{display:inline-block;animation:desceSeta 1.6s ease-in-out infinite}
 @keyframes desceSeta{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .presente:hover .descarregar{color:var(--branco);border-color:var(--branco)}
-.mais{font-size:17px;color:var(--suave);margin:0 0 22px}
+.mais{font-size:17px;color:var(--suave);margin:0 0 28px}
 @media(prefers-reduced-motion:reduce){.livro .capa,.livro .capa::after,.presente{animation:none;opacity:1;transform:none}}
 
 .presentes.dois{grid-template-columns:repeat(2,1fr);max-width:720px}
@@ -417,7 +417,7 @@ body.fim .veu{opacity:.96}
   document.querySelectorAll('[data-presentes]').forEach(function (cx) {
     // o guia de IA "para CEOs que já faturam milhões" não faz sentido para quem fica de fora pela faturação (Tiago, 04/12)
     var lista = cx.getAttribute('data-presentes') === 'sem-ia' ? GUIAS.slice(1) : GUIAS.slice(0, 3);
-    cx.innerHTML = lista.map(function (g) { return '<a class="presente" href="' + g.pdf + '" download="' + g.nome + '"><div class="livro"><div class="capa" style="background-image:url(' + g.capa + ')"></div></div><p class="ptexto">' + g.texto + '</p><span class="descarregar">Descarregar PDF <span class="seta">↓</span></span></a>'; }).join('');
+    cx.innerHTML = lista.map(function (g) { return '<a class="presente" href="' + g.pdf + '" download="' + g.nome + '"><div class="livro"><div class="capa" style="background-image:url(' + g.capa + ')"></div></div><p class="ptexto">' + g.texto + '</p><span class="descarregar">Descarregar guia grátis <span class="seta">↓</span></span></a>'; }).join('');
   });
 
   function enviar(fase) {
