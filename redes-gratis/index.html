@@ -287,6 +287,7 @@ body.fim .veu{opacity:.96}
     <input class="campo" name="presenca" autocomplete="url" placeholder="@empresa ou www.empresa.pt">
     <div class="erro"></div>
     <button class="bob" data-seguir>Continuar <span class="seta">→</span></button>
+    <button class="saltar" type="button" data-saltar>Ainda não temos</button>
   </div>
 </section>
 
@@ -311,9 +312,9 @@ body.fim .veu{opacity:.96}
 
 <section class="ecra" data-id="recusado-faturacao" data-fim>
   <div class="caixa">
-    <h2 class="com-sub">Obrigado, <span data-nome></span></h2>
-    <p class="sub">Este programa é só para empresas que faturam mais de 500 mil euros por ano, por isso não o conseguimos abrir à sua empresa neste momento. Se procura um site que lhe traga contactos, veja a nossa oferta de websites.</p>
-    <a class="bob" href="https://oferta.vloom.pt/website/">Ver a oferta de websites <span class="seta">→</span></a>
+    <h2 class="com-sub"><span data-nome></span>, para já esta oferta não é para a <em data-empresa></em></h2>
+    <p class="sub">Temos poucas vagas para as 2 semanas grátis e damo-las às empresas mais próximas do nosso perfil de cliente, que hoje são as que faturam acima de 500 mil euros por ano. Na fase em que a sua empresa está, o que costuma trazer clientes mais depressa é um <b>site feito para gerar contactos</b>. É isso que fazemos na nossa oferta de websites.</p>
+    <a class="bob" href="https://oferta.vloom.pt/website/">Ver como funciona <span class="seta">→</span></a>
   </div>
 </section>
 
@@ -461,7 +462,7 @@ body.fim .veu{opacity:.96}
     var cp = ev.target.closest('[data-copiar]');
     if (cp) { var u = location.origin + location.pathname; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { cp.firstChild.textContent = 'Link copiado '; }, function () { prompt('Copie este link:', u); }); return; }
     if (ev.target.closest('[data-reconsiderar]')) { r.compromisso = 'sim-depois'; return fim('aceite'); }
-    if (ev.target.closest('[data-saltar]')) { var i0 = atual.querySelector('input'); if (i0) i0.value = ''; return seguinte(); }
+    if (ev.target.closest('[data-saltar]')) { var i0 = atual.querySelector('input'); if (i0) i0.value = ''; erro(atual, ''); r[atual.dataset.id] = 'Ainda não tem'; var i1 = perguntas.indexOf(atual); if (perguntas[i1 + 1]) mostra(perguntas[i1 + 1]); return; }
     var op = ev.target.closest('.op');
     if (op) {
       var el = op.closest('.ecra'); el.querySelectorAll('.op').forEach(function (o) { o.classList.remove('escolhida'); });

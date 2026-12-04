@@ -23,6 +23,14 @@ const ROTULO = {
   compromisso: 'Conversa de arranque de 30 minutos',
 };
 
+// Respostas em português legível no email (os valores chegam em código, ex.: "1-5m")
+const VALOR = {
+  'ate-250k': 'Menos de 250 mil €', '250-500k': '250 a 500 mil €', '500k-1m': '500 mil a 1 milhão €', '1-5m': '1 a 5 milhões €', '5m-mais': 'Mais de 5 milhões €',
+  'eu': 'Sou eu', 'eu-e-socio': 'Eu e um sócio', 'outra-pessoa': 'Outra pessoa',
+  'nada': 'Ainda não investe', 'ate-500': 'Até 500 €', '500-1500': '500 a 1.500 €', '1500-mais': 'Mais de 1.500 €',
+  'sim': 'Sim, consegue', 'nao': 'Agora não consegue', 'sim-depois': 'Disse que não e depois escolheu um dia',
+};
+
 const RESULTADO = {
   aceite: 'PRÉ-ACEITE (foi para a marcação da conversa de arranque)',
   'recusado-faturacao': 'Fora de perfil pela faturação',
@@ -142,8 +150,9 @@ module.exports = async function handler(req, res) {
         }).then(r => r.json()).catch(() => null);
         const tId = upT?.contact?.id || upT?.id;
         if (tId) {
-          const linhas = Object.keys(ROTULO).filter(k => b[k])
-            .map(k => `${esc(ROTULO[k])}: ${esc(b[k])}`).join('<br>');
+          // TODAS as perguntas aparecem (04/12: o Tiago recebeu um email sem a linha do Instagram ou site)
+          const linhas = Object.keys(ROTULO)
+            .map(k => `${esc(ROTULO[k])}: ${b[k] ? esc(VALOR[b[k]] || b[k]) : '<i>não chegou a esta pergunta</i>'}`).join('<br>');
           const html = `<p><b>Candidatura nova · 2 Semanas de Redes Grátis</b></p>
 <p>Resultado: ${esc(RESULTADO[resultado] || resultado || 'sem resultado')}</p>
 <p>Nome: ${esc(nome) || 'sem nome'}<br>Empresa: ${esc(empresa) || 'sem empresa'}<br>
