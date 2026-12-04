@@ -164,10 +164,11 @@ body.fim .veu{opacity:.96}
 .presente:hover .capa{transform:rotateY(0) rotateX(0) scale(1.04)}
 @keyframes flutuaLivro{0%,100%{translate:0 0}50%{translate:0 -12px}}
 @keyframes brilhoLivro{0%,70%{left:-60%}88%,100%{left:140%}}
-.presente b{font-size:19px;line-height:1.3;text-align:center;max-width:300px}
-.presente .abrir{display:inline-flex;align-items:center;gap:10px;background:var(--laranja);color:var(--branco);font:800 15px Gotham,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;
-  padding:14px 24px;border:3px solid var(--tinta);border-radius:12px;box-shadow:5px 5px 0 var(--tinta);transition:transform .1s,box-shadow .1s}
-.presente:hover .abrir{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--tinta)}
+.presente .ptexto{font-size:17px;line-height:1.45;text-align:center;max-width:300px;color:var(--suave)}
+.presente .descarregar{font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--laranja);border-bottom:2px solid var(--laranja);padding-bottom:3px}
+.presente .descarregar .seta{display:inline-block;animation:desceSeta 1.6s ease-in-out infinite}
+@keyframes desceSeta{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.presente:hover .descarregar{color:var(--branco);border-color:var(--branco)}
 .mais{font-size:17px;color:var(--suave);margin:0 0 22px}
 @media(prefers-reduced-motion:reduce){.livro .capa,.livro .capa::after,.presente{animation:none;opacity:1;transform:none}}
 
@@ -339,9 +340,9 @@ body.fim .veu{opacity:.96}
 <section class="ecra largo" data-id="recusado-faturacao" data-fim>
   <div class="caixa">
     <h2 class="com-sub"><span data-nome></span>, as 2 semanas não são para já, mas temos um presente para si</h2>
-    <p class="sub">As vagas das 2 semanas grátis vão para empresas com faturação anual acima de 1 milhão de euros. Para não sair daqui de mãos a abanar, oferecemos-lhe os <b>3 guias que usamos com os nossos clientes</b>. São seus, é só clicar.</p>
+    <p class="sub">As vagas das 2 semanas grátis vão para empresas com faturação anual acima de 1 milhão de euros. Para não sair daqui de mãos a abanar, oferecemos-lhe <b>3 guias que usamos com os nossos clientes</b>. São seus, é só clicar.</p>
     <div class="presentes" data-presentes="sem-ia"></div>
-    <p class="mais">E se procura um site que traga clientes, também o fazemos.</p>
+    <p class="mais">Quer um site que lhe traga contactos todas as semanas? Temos uma oferta pensada para isso.</p>
     <a class="bob" href="https://oferta.vloom.pt/website/">Ver a oferta de websites <span class="seta">→</span></a>
   </div>
 </section>
@@ -350,7 +351,7 @@ body.fim .veu{opacity:.96}
   <div class="caixa">
     <h2 class="com-sub">Obrigado, <span data-nome></span></h2>
     <p class="sub">As 2 semanas de gestão começam numa conversa em que combinamos com <b>quem decide o marketing</b> o que vamos publicar. Sem essa pessoa não conseguimos arrancar. Envie-lhe esta página para ser ela a candidatar a <span data-empresa></span>.</p>
-    <p class="mais">Entretanto, leve já os <b>3 guias que usamos com os nossos clientes</b>. São seus.</p>
+    <p class="mais">Entretanto, leve já <b>3 guias que usamos com os nossos clientes</b>. São seus.</p>
     <div class="presentes" data-presentes></div>
     <button class="bob" type="button" data-copiar>Copiar o link para enviar <span class="seta">→</span></button>
   </div>
@@ -360,7 +361,7 @@ body.fim .veu{opacity:.96}
   <div class="caixa">
     <h2 class="com-sub">Sem a conversa não conseguimos começar</h2>
     <p class="sub">É nessa meia hora que conhecemos a <span data-empresa></span> e decidimos o que publicar nas 2 semanas. Sem ela, a equipa não tem como trabalhar as suas redes. Se conseguir arranjar 30 minutos, mesmo daqui a uns dias, escolha já o dia que lhe der jeito.</p>
-    <p class="mais">Entretanto, leve já os <b>3 guias que usamos com os nossos clientes</b>. São seus.</p>
+    <p class="mais">Entretanto, leve já <b>3 guias que usamos com os nossos clientes</b>. São seus.</p>
     <div class="presentes" data-presentes></div>
     <button class="bob" type="button" data-reconsiderar>Escolher um dia <span class="seta">→</span></button>
   </div>
@@ -406,16 +407,17 @@ body.fim .veu{opacity:.96}
   })();
 
   // os 3 guias de oferta em cada ecrã de quem fica de fora
+  // texto por baixo de cada capa COMPLETA o título da capa, nunca o repete (Tiago, 04/12). PDFs servidos daqui, com download.
   var GUIAS = [
-    { capa: 'assets/guias/guia-ia-capa.jpg', titulo: 'IA para CEOs que já faturam milhões', link: 'https://drive.google.com/file/d/1fPx4bqWwnXMbBEEf6WGqWCyChxiaMW3Y/view' },
-    { capa: 'assets/guias/guia-google-ads-capa.jpg', titulo: 'Anúncios de pesquisa no Google que dão resultado', link: 'https://drive.google.com/file/d/1mWtjFu3sH3Ab2SzuJg1yEfSDp1KLhIrX/view' },
-    { capa: 'assets/guias/guia-marketing-conteudos-capa.jpg', titulo: 'Marketing de conteúdos que domina o seu nicho', link: 'https://oferta.vloom.pt/guia-marketing-conteudos/guia-marketing-conteudos-vloom.pdf' },
-    { capa: 'assets/guias/guia-cold-outreach-capa.jpg', titulo: 'Cold Outreach: como encontrar clientes entre quem ainda não o conhece', link: 'https://drive.google.com/file/d/1kAvN-_rV6egPB33rRzVSZQKQKMPnT3Un/view' }
+    { capa: 'assets/guias/guia-ia-capa.jpg', pdf: 'assets/guias/guia-ia-vloom.pdf', nome: 'Guia Vloom IA para CEOs.pdf', texto: 'As ferramentas e os passos que usamos para pôr a IA a trabalhar no marketing e nas vendas.' },
+    { capa: 'assets/guias/guia-google-ads-capa.jpg', pdf: 'assets/guias/guia-google-ads-vloom.pdf', nome: 'Guia Vloom Google Ads.pdf', texto: 'Para aparecer no Google no momento em que o cliente procura o que vende.' },
+    { capa: 'assets/guias/guia-marketing-conteudos-capa.jpg', pdf: 'assets/guias/guia-marketing-conteudos-vloom.pdf', nome: 'Guia Vloom Marketing de Conteúdos.pdf', texto: 'Para publicar com intenção e tornar a sua marca a referência do setor.' },
+    { capa: 'assets/guias/guia-cold-outreach-capa.jpg', pdf: 'assets/guias/guia-cold-outreach-vloom.pdf', nome: 'Guia Vloom Cold Outreach.pdf', texto: 'Onde encontrar contactos, o que dizer na primeira chamada e quantas fazer para fechar um cliente.' }
   ];
   document.querySelectorAll('[data-presentes]').forEach(function (cx) {
     // o guia de IA "para CEOs que já faturam milhões" não faz sentido para quem fica de fora pela faturação (Tiago, 04/12)
     var lista = cx.getAttribute('data-presentes') === 'sem-ia' ? GUIAS.slice(1) : GUIAS.slice(0, 3);
-    cx.innerHTML = lista.map(function (g) { return '<a class="presente" href="' + g.link + '" target="_blank" rel="noopener"><div class="livro"><div class="capa" style="background-image:url(' + g.capa + ')"></div></div><b>' + g.titulo + '</b><span class="abrir">Abrir o guia <span class="seta">→</span></span></a>'; }).join('');
+    cx.innerHTML = lista.map(function (g) { return '<a class="presente" href="' + g.pdf + '" download="' + g.nome + '"><div class="livro"><div class="capa" style="background-image:url(' + g.capa + ')"></div></div><p class="ptexto">' + g.texto + '</p><span class="descarregar">Descarregar PDF <span class="seta">↓</span></span></a>'; }).join('');
   });
 
   function enviar(fase) {
