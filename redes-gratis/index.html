@@ -339,7 +339,7 @@ body.fim .veu{opacity:.96}
 <section class="ecra largo" data-id="recusado-faturacao" data-fim>
   <div class="caixa">
     <h2 class="com-sub"><span data-nome></span>, as 2 semanas não são para já, mas temos um presente para si</h2>
-    <p class="sub">As vagas das 2 semanas grátis vão para empresas com faturação anual acima de 500 mil euros. Para não sair daqui de mãos a abanar, oferecemos-lhe os <b>2 guias que usamos com os nossos clientes</b>. São seus, é só clicar.</p>
+    <p class="sub">As vagas das 2 semanas grátis vão para empresas com faturação anual acima de 1 milhão de euros. Para não sair daqui de mãos a abanar, oferecemos-lhe os <b>2 guias que usamos com os nossos clientes</b>. São seus, é só clicar.</p>
     <div class="presentes dois" data-presentes="sem-ia"></div>
     <p class="mais">E se procura um site que traga clientes, também o fazemos.</p>
     <a class="bob" href="https://oferta.vloom.pt/website/">Ver a oferta de websites <span class="seta">→</span></a>
@@ -370,8 +370,8 @@ body.fim .veu{opacity:.96}
 /* Envia para /api/redes-gratis (GHL da Vloom): fase "registo" no fim do telemóvel e fase
    "candidatura" no ecrã final, com o resultado. Marca Lead no registo e CandidaturaAceite em quem é
    pre-aceite, no pixel e na CAPI (o mesmo eventId dos dois lados, para a Meta nao contar a dobrar).
-   Regra: aceite se fatura ≥ 500k E decide (eu / eu e sócio) E diz que consegue a conversa de 30 min.
-   Abaixo de 500k acaba logo na faturação. (Sem pergunta «quando quer começar»: quem reclama a oferta quer já: ordem dele, 19/11.)
+   Regra: aceite se fatura ≥ 1 milhão (subiu de 500k a 04/12, ordem do Tiago) E decide (eu / eu e sócio) E diz que consegue a conversa de 30 min.
+   Abaixo de 1 milhão acaba logo na faturação. (Sem pergunta «quando quer começar»: quem reclama a oferta quer já: ordem dele, 19/11.)
    Armadilhas resolvidas: o ecrã que entra fica visível de imediato (senão o focus falha e o texto vai para a caixa anterior)
    e os ecrãs escondidos ficam inert. */
 (function () {
@@ -379,7 +379,7 @@ body.fim .veu{opacity:.96}
   var ecras = [].slice.call(document.querySelectorAll('.ecra'));
   var perguntas = ecras.filter(function (e) { return !e.hasAttribute('data-fim'); });
   var r = {}, atual = null, historico = [];
-  var ok500 = ['500k-1m', '1-5m', '5m-mais'];
+  var ok500 = ['1-5m', '5m-mais'];
 
   // «← Voltar» por baixo de cada pergunta (menos na abertura e na 1.ª)
   perguntas.slice(2).forEach(function (e) {
@@ -525,7 +525,9 @@ body.fim .veu{opacity:.96}
   var lg = document.querySelector('.logo');
   ecras.forEach(function (e) { e.addEventListener('scroll', function () { if (e === atual) lg.style.opacity = e.scrollTop > 20 ? '0' : ''; }); });
   ecras.forEach(function (e) { e.inert = true; });
-  mostra(ecras[0]);
+  var ver = new URLSearchParams(location.search).get('ver');
+  var alvo = ver && ecras.find(function (e) { return e.dataset.id === ver; });
+  if (alvo) { r.nome = 'Sónia'; r.empresa = 'Lauritas.candle'; mostra(alvo); } else mostra(ecras[0]);
 })();
 </script>
 </body>
