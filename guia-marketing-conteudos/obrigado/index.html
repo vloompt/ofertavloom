@@ -461,7 +461,9 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     });
     // Simples (Tiago, 04/12: "simplifica"): sai o bloco do vídeo e do calendário; fica a capa e um BOB, ao centro.
     var v = document.querySelector('iframe[src*="vimeo"]');
-    var bloco = v && (v.closest('.elementor-top-section, .e-con.e-parent, section') || v.closest('.elementor-section'));
+    // o bloco a trocar é o antepassado mais próximo que tem o vídeo E o calendário, mas não o título
+    var bloco = null, n = v;
+    while (n && n !== document.body) { n = n.parentElement; if (n && n.querySelector('iframe[src*="widget/booking"]')) { bloco = /Pedido aceite/i.test(n.textContent) ? null : n; break; } }
     if (bloco) {
       var novo = document.createElement('div');
       novo.style.cssText = 'max-width:620px;margin:10px auto 90px;padding:0 20px;text-align:center';
