@@ -454,8 +454,8 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   var troca = function () {
     document.querySelectorAll('.elementor-widget').forEach(function (e) {
       var t = e.textContent;
-      if (/Pedido aceite/i.test(t)) { var h = e.querySelector('h1,h2,h3') || e; h.innerHTML = 'Pedido aceite: o seu guia está <span style="color:#8d489b">pronto a descarregar!</span>'; }
-      else if (/Assista ao vídeo/i.test(t)) { var p = e.querySelector('p') || e; p.textContent = 'É um dos guias que usamos com os nossos clientes. Agora é seu.'; }
+      if (/Pedido aceite/i.test(t)) { var h = e.querySelector('h1,h2,h3') || e; h.innerHTML = 'Pedido aceite: o seu guia está <span style="color:#8d489b">pronto a descarregar!</span>'; h.style.textAlign = 'center'; e.style.textAlign = 'center'; e.style.width = '100%'; }
+      else if (/Assista ao vídeo/i.test(t)) { var p = e.querySelector('p') || e; p.textContent = 'É um dos guias que usamos com os nossos clientes. Agora é seu.'; p.style.textAlign = 'center'; e.style.textAlign = 'center'; e.style.width = '100%'; }
       else if (/Qual o melhor dia/i.test(t)) { var h2 = e.querySelector('h1,h2,h3,h4,p') || e; h2.innerHTML = 'O seu guia <b>grátis</b>'; }
       else if (/Pré-agendamento/i.test(t)) { e.innerHTML = '<a class="vl-bob" href="' + G[1] + '">Descarregar o guia ↓</a><p style="text-align:center;font-size:14px;opacity:.75;margin:0">O download começa logo.</p>'; }
     });
