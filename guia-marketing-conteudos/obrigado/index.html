@@ -455,14 +455,21 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     document.querySelectorAll('.elementor-widget').forEach(function (e) {
       var t = e.textContent;
       if (/Pedido aceite/i.test(t)) { var h = e.querySelector('h1,h2,h3') || e; h.innerHTML = 'Pedido aceite: o seu guia está <span style="color:#8d489b">pronto a descarregar!</span>'; }
-      else if (/Assista ao vídeo/i.test(t)) { var p = e.querySelector('p') || e; p.textContent = 'Obrigado pelo interesse. Este é um dos guias que usamos com os nossos clientes e agora é seu: carregue no botão e guarde o PDF.'; }
+      else if (/Assista ao vídeo/i.test(t)) { var p = e.querySelector('p') || e; p.textContent = 'É um dos guias que usamos com os nossos clientes. Agora é seu.'; }
       else if (/Qual o melhor dia/i.test(t)) { var h2 = e.querySelector('h1,h2,h3,h4,p') || e; h2.innerHTML = 'O seu guia <b>grátis</b>'; }
       else if (/Pré-agendamento/i.test(t)) { e.innerHTML = '<a class="vl-bob" href="' + G[1] + '">Descarregar o guia ↓</a><p style="text-align:center;font-size:14px;opacity:.75;margin:0">O download começa logo.</p>'; }
     });
+    // Simples (Tiago, 04/12: "simplifica"): sai o bloco do vídeo e do calendário; fica a capa e um BOB, ao centro.
     var v = document.querySelector('iframe[src*="vimeo"]');
-    if (v) { var wv = v.closest('.elementor-widget') || v.parentElement; wv.innerHTML = '<img class="vl-capa" src="' + G[0] + '" alt="Capa do guia">'; }
-    var c = document.querySelector('iframe[src*="widget/booking"]');
-    if (c) { var wc = c.closest('.elementor-widget') || c.parentElement; wc.innerHTML = '<ul style="list-style:none;margin:22px 6px 0;padding:0;text-align:left"><li style="display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-size:16px;line-height:1.45;color:#252158"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:#ff7b00;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center">✓</span>O ângulo que torna a sua marca diferente</li><li style="display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-size:16px;line-height:1.45;color:#252158"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:#ff7b00;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center">✓</span>Um conteúdo pilar por semana, várias peças para as redes</li><li style="display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-size:16px;line-height:1.45;color:#252158"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:#ff7b00;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center">✓</span>O plano de 90 dias para transformar leitores em clientes</li></ul>'; }
+    var bloco = v && (v.closest('.elementor-top-section, .e-con.e-parent, section') || v.closest('.elementor-section'));
+    if (bloco) {
+      var novo = document.createElement('div');
+      novo.style.cssText = 'max-width:620px;margin:10px auto 90px;padding:0 20px;text-align:center';
+      novo.innerHTML = '<img class="vl-capa" src="' + G[0] + '" alt="Capa do guia" style="transform:none">'
+        + '<a class="vl-bob" href="' + G[1] + '" style="margin:44px auto 0;max-width:460px">Descarregar o guia grátis ↓</a>';
+      bloco.parentNode.insertBefore(novo, bloco);
+      bloco.style.display = 'none';
+    }
   };
   if (document.readyState !== 'loading') troca(); else document.addEventListener('DOMContentLoaded', troca);
 })();
