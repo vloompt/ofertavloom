@@ -48,5 +48,20 @@
       "source": "/webinar2026/entrar/",
       "destination": "/api/entrar-webinar"
     }
+  ],
+  "headers": [
+    {
+      "source": "/redes-gratis/assets/guias/(.*)\\.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/octet-stream"
+        }
+      ]
+    }
   ]
 }
