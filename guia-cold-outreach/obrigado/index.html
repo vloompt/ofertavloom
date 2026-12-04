@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<script>
-/* Quem vem recusado da candidatura das redes grátis (origem=redes-gratis-fora) NÃO pode marcar reunião (Tiago, 04/12):
-   segue para o obrigado próprio, na linha da candidatura, sem vídeo nem calendário. */
-(function () {
-  if (new URLSearchParams(location.search).get('origem') !== 'redes-gratis-fora') return;
-  document.documentElement.style.visibility = 'hidden';
-  location.replace('/redes-gratis/guia/?g=' + location.pathname.split('/').filter(Boolean)[0]);
-})();
-</script>
 
 	<meta charset="UTF-8">
 		<title>Thankyou-Guia Cold Outreach &#8211; Vloom</title>
@@ -439,6 +430,41 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   var ck = function (n) { var m = document.cookie.match('(^|;)\\s*' + n + '=([^;]*)'); return m ? decodeURIComponent(m[2]) : ''; };
   fetch('/api/capi/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
     body: JSON.stringify({ eventName: 'Lead', eventId: d.eid, email: d.email, firstName: d.nome, fbp: ck('_fbp'), fbc: ck('_fbc'), sourceUrl: location.href, customData: { content_name: 'Guia Prático de Cold Outreach' } }) }).catch(function () {});
+})();
+</script>
+<script>
+/* Quem vem recusado da candidatura das redes grátis (origem=redes-gratis-fora) NÃO pode marcar reunião (Tiago, 04/12).
+   Mesma página de obrigado, mesmo visual: o vídeo dá lugar à capa do guia e o cartão do calendário ao botão de descarregar. */
+(function () {
+  if (new URLSearchParams(location.search).get('origem') !== 'redes-gratis-fora') return;
+  var slug = location.pathname.split('/').filter(Boolean)[0];
+  var G = {
+    'guia-ia': ['/redes-gratis/assets/guias/guia-ia-capa.jpg', 'https://drive.google.com/uc?export=download&id=1fPx4bqWwnXMbBEEf6WGqWCyChxiaMW3Y'],
+    'guia-google-ads': ['/redes-gratis/assets/guias/guia-google-ads-capa.jpg', 'https://drive.google.com/uc?export=download&id=1mWtjFu3sH3Ab2SzuJg1yEfSDp1KLhIrX'],
+    'guia-marketing-conteudos': ['/redes-gratis/assets/guias/guia-marketing-conteudos-capa.jpg', 'https://oferta.vloom.pt/guia-marketing-conteudos/guia-marketing-conteudos-vloom.pdf'],
+    'guia-cold-outreach': ['/redes-gratis/assets/guias/guia-cold-outreach-capa.jpg', 'https://drive.google.com/uc?export=download&id=1kAvN-_rV6egPB33rRzVSZQKQKMPnT3Un']
+  }[slug];
+  if (!G) return;
+  var st = document.createElement('style');
+  st.textContent = '.vl-capa{display:block;width:100%;border-radius:12px;box-shadow:0 30px 50px -18px rgba(37,33,88,.55);transform:perspective(1100px) rotateY(-8deg);animation:vlFlut 5s ease-in-out infinite}'
+    + '@keyframes vlFlut{0%,100%{translate:0 0}50%{translate:0 -10px}}'
+    + '.vl-bob{display:block;text-align:center;background:#ff7b00;color:#fff!important;font:800 19px Montserrat,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:24px 26px;border:3px solid #050b2e;border-radius:16px;box-shadow:7px 7px 0 #050b2e;margin:26px 0 18px;animation:vlBob 5.2s ease-in-out infinite}'
+    + '@keyframes vlBob{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-1deg) scale(1.02)}92%{transform:rotate(1deg) scale(1.02)}95%{transform:rotate(0)}}';
+  document.head.appendChild(st);
+  var troca = function () {
+    document.querySelectorAll('.elementor-widget').forEach(function (e) {
+      var t = e.textContent;
+      if (/Pedido aceite/i.test(t)) { var h = e.querySelector('h1,h2,h3') || e; h.innerHTML = 'Pedido aceite: o seu guia está <span style="color:#8d489b">pronto a descarregar!</span>'; }
+      else if (/Assista ao vídeo/i.test(t)) { var p = e.querySelector('p') || e; p.textContent = 'Obrigado pelo interesse. Este é um dos guias que usamos com os nossos clientes e agora é seu: carregue no botão e guarde o PDF.'; }
+      else if (/Qual o melhor dia/i.test(t)) { var h2 = e.querySelector('h1,h2,h3,h4,p') || e; h2.innerHTML = 'O seu guia <b>grátis</b>'; }
+      else if (/Pré-agendamento/i.test(t)) { e.innerHTML = '<a class="vl-bob" href="' + G[1] + '">Descarregar o guia ↓</a><p style="text-align:center;font-size:14px;opacity:.75;margin:0">O download começa logo.</p>'; }
+    });
+    var v = document.querySelector('iframe[src*="vimeo"]');
+    if (v) { var wv = v.closest('.elementor-widget') || v.parentElement; wv.innerHTML = '<img class="vl-capa" src="' + G[0] + '" alt="Capa do guia">'; }
+    var c = document.querySelector('iframe[src*="widget/booking"]');
+    if (c) { var wc = c.closest('.elementor-widget') || c.parentElement; wc.innerHTML = '<img src="' + G[0] + '" alt="" style="display:block;width:100%;border-radius:10px;margin-top:10px">'; }
+  };
+  if (document.readyState !== 'loading') troca(); else document.addEventListener('DOMContentLoaded', troca);
 })();
 </script>
 </body>
