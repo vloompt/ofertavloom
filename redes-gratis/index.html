@@ -339,8 +339,8 @@ body.fim .veu{opacity:.96}
 <section class="ecra largo" data-id="recusado-faturacao" data-fim>
   <div class="caixa">
     <h2 class="com-sub"><span data-nome></span>, as 2 semanas não são para já, mas temos um presente para si</h2>
-    <p class="sub">As vagas das 2 semanas grátis vão para empresas com faturação anual acima de 1 milhão de euros. Para não sair daqui de mãos a abanar, oferecemos-lhe os <b>2 guias que usamos com os nossos clientes</b>. São seus, é só clicar.</p>
-    <div class="presentes dois" data-presentes="sem-ia"></div>
+    <p class="sub">As vagas das 2 semanas grátis vão para empresas com faturação anual acima de 1 milhão de euros. Para não sair daqui de mãos a abanar, oferecemos-lhe os <b>3 guias que usamos com os nossos clientes</b>. São seus, é só clicar.</p>
+    <div class="presentes" data-presentes="sem-ia"></div>
     <p class="mais">E se procura um site que traga clientes, também o fazemos.</p>
     <a class="bob" href="https://oferta.vloom.pt/website/">Ver a oferta de websites <span class="seta">→</span></a>
   </div>
@@ -409,11 +409,12 @@ body.fim .veu{opacity:.96}
   var GUIAS = [
     { capa: 'assets/guias/guia-ia-capa.jpg', titulo: 'IA para CEOs que já faturam milhões', link: 'https://drive.google.com/file/d/1fPx4bqWwnXMbBEEf6WGqWCyChxiaMW3Y/view' },
     { capa: 'assets/guias/guia-google-ads-capa.jpg', titulo: 'Anúncios de pesquisa no Google que dão resultado', link: 'https://drive.google.com/file/d/1mWtjFu3sH3Ab2SzuJg1yEfSDp1KLhIrX/view' },
-    { capa: 'assets/guias/guia-marketing-conteudos-capa.jpg', titulo: 'Marketing de conteúdos que domina o seu nicho', link: 'https://oferta.vloom.pt/guia-marketing-conteudos/guia-marketing-conteudos-vloom.pdf' }
+    { capa: 'assets/guias/guia-marketing-conteudos-capa.jpg', titulo: 'Marketing de conteúdos que domina o seu nicho', link: 'https://oferta.vloom.pt/guia-marketing-conteudos/guia-marketing-conteudos-vloom.pdf' },
+    { capa: 'assets/guias/guia-cold-outreach-capa.jpg', titulo: 'Cold Outreach: como encontrar clientes entre quem ainda não o conhece', link: 'https://drive.google.com/file/d/1kAvN-_rV6egPB33rRzVSZQKQKMPnT3Un/view' }
   ];
   document.querySelectorAll('[data-presentes]').forEach(function (cx) {
     // o guia de IA "para CEOs que já faturam milhões" não faz sentido para quem fica de fora pela faturação (Tiago, 04/12)
-    var lista = cx.getAttribute('data-presentes') === 'sem-ia' ? GUIAS.slice(1) : GUIAS;
+    var lista = cx.getAttribute('data-presentes') === 'sem-ia' ? GUIAS.slice(1) : GUIAS.slice(0, 3);
     cx.innerHTML = lista.map(function (g) { return '<a class="presente" href="' + g.link + '" target="_blank" rel="noopener"><div class="livro"><div class="capa" style="background-image:url(' + g.capa + ')"></div></div><b>' + g.titulo + '</b><span class="abrir">Abrir o guia <span class="seta">→</span></span></a>'; }).join('');
   });
 
