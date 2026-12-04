@@ -39,6 +39,16 @@ const GUIAS = {
     pdf: 'https://oferta.vloom.pt/guia-marketing-conteudos/guia-marketing-conteudos-vloom.pdf',
     capa: 'https://oferta.vloom.pt/email/guia-marketing-conteudos-capa.jpg',
   },
+  // Só se chega aqui pela candidatura das redes grátis (quem fica de fora pela faturação): sem workflow, o guia descarrega no obrigado.
+  'guia-cold-outreach': {
+    tag: 'guia-cold-outreach-pedido',
+    webhook: null,
+    origem: 'Squeeze Page Cold Outreach',
+    fonte: 'Guia Cold Outreach',
+    titulo: 'Guia Prático de Cold Outreach',
+    pdf: 'https://drive.google.com/file/d/1kAvN-_rV6egPB33rRzVSZQKQKMPnT3Un/view',
+    capa: 'https://oferta.vloom.pt/redes-gratis/assets/guias/guia-cold-outreach-capa.jpg',
+  },
 };
 
 const esc = s => String(s || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
@@ -100,17 +110,21 @@ module.exports = async function handler(req, res) {
     const data = await up.json(); const contactId = data?.contact?.id || data?.id;
     if (!up.ok || !contactId) return res.status(200).json({ ok: false, ghl: data });
 
+    // Recusado pela faturação na candidatura das redes grátis: NÃO entra no workflow do guia (que leva à reunião).
+    const fora = b.origem === 'redes-gratis-fora';
     const tags = [g.tag];
+    if (fora) tags.push('redesgratis-fora-guia');
     if (b.utm_campaign) tags.push('camp-' + slug(b.utm_campaign));
     await fetch(`${GHL}/contacts/${contactId}/tags`, { method: 'POST', headers, body: JSON.stringify({ tags }) }).catch(() => {});
 
-    const nota = [`Pediu o ${g.fonte} (${g.titulo}) em oferta.vloom.pt. O email com o PDF sai pelo workflow do GHL.`,
+    const nota = [`Pediu o ${g.fonte} (${g.titulo}) em oferta.vloom.pt. ${fora || !g.webhook ? 'Veio da candidatura das redes grátis (fora pela faturação): descarregou o PDF no obrigado, sem workflow e sem marcação de reunião.' : 'O email com o PDF sai pelo workflow do GHL.'}`,
       b.utm_source ? `Origem: ${b.utm_source} / ${b.utm_campaign || ''}` : '',
       b.page ? `Página: ${b.page}` : ''].filter(Boolean).join('\n');
     await fetch(`${GHL}/contacts/${contactId}/notes`, { method: 'POST', headers, body: JSON.stringify({ body: nota }) }).catch(() => {});
 
     // O workflow do guia cria/atualiza o contacto e envia o email com o PDF.
     // O formulário pede só o primeiro nome: vai inteiro para firstName (não se parte em nome e apelido).
+    if (fora || !g.webhook) return res.status(200).json({ ok: true, contactId, workflow: 'nenhum (descarrega no obrigado)' });
     const wh = await fetch(g.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ firstName: nome, lastName: '', email, phone: '', source: g.origem,
         pagina: b.page || '', utm_source: b.utm_source || '', utm_campaign: b.utm_campaign || '' }) }).catch((e) => ({ status: 0, erro: String(e) }));

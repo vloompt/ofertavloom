@@ -515,7 +515,7 @@ document.addEventListener('submit', function (ev) {
   var eid = 'v' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
   try { sessionStorage.setItem('guia-marketing-conteudos', JSON.stringify({ nome: nome, email: email, eid: eid })); } catch (e) {}
   var q = new URLSearchParams(location.search), d = { guia: 'guia-marketing-conteudos', nome: nome, email: email, page: location.pathname };
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid'].forEach(function (k) { if (q.get(k)) d[k] = q.get(k); });
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid', 'origem'].forEach(function (k) { if (q.get(k)) d[k] = q.get(k); });
   var segue = function () { location.href = 'obrigado/' + location.search; };
   fetch('/api/lead-guia/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }).then(segue, segue);
 }, true);
