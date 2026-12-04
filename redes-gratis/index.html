@@ -148,6 +148,30 @@ body.fim .veu{opacity:.96}
 .post.p2{right:-2%;top:44%;transform:rotate(6deg);animation-delay:-3s}
 @keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -14px}}
 
+
+/* PRESENTES para quem fica de fora (Tiago 04/12: "mesmo rejeitadas têm de ficar uplifted, dar-lhes algo") */
+.presentes{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;width:100%;max-width:1060px;margin:6px 0 50px}
+.presente{display:flex;flex-direction:column;align-items:center;gap:22px;text-decoration:none;color:var(--branco);opacity:0;transform:translateY(34px)}
+.ecra.ativo .presente{animation:entraPresente .8s cubic-bezier(.2,.8,.2,1) .25s forwards}
+.ecra.ativo .presente:nth-child(2){animation-delay:.45s}.ecra.ativo .presente:nth-child(3){animation-delay:.65s}
+@keyframes entraPresente{to{opacity:1;transform:none}}
+.livro{position:relative;width:100%;aspect-ratio:16/9;perspective:1000px}
+.livro .capa{position:absolute;inset:0;border-radius:6px 14px 14px 6px;background-size:cover;background-position:center;overflow:hidden;
+  transform:rotateY(-16deg) rotateX(5deg);transform-origin:left center;transition:transform .35s ease;
+  box-shadow:5px 5px 0 #f1eef8,9px 9px 0 #dcd6ec,13px 13px 0 var(--tinta),0 34px 44px -14px rgba(0,0,0,.65);animation:flutuaLivro 5.5s ease-in-out infinite}
+.presente:nth-child(2) .capa{animation-delay:-1.8s}.presente:nth-child(3) .capa{animation-delay:-3.6s}
+.livro .capa::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:40%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:brilhoLivro 5.5s ease-in-out infinite}
+.presente:hover .capa{transform:rotateY(0) rotateX(0) scale(1.04)}
+@keyframes flutuaLivro{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes brilhoLivro{0%,70%{left:-60%}88%,100%{left:140%}}
+.presente b{font-size:19px;line-height:1.3;text-align:center;max-width:300px}
+.presente .abrir{display:inline-flex;align-items:center;gap:10px;background:var(--laranja);color:var(--branco);font:800 15px Gotham,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;
+  padding:14px 24px;border:3px solid var(--tinta);border-radius:12px;box-shadow:5px 5px 0 var(--tinta);transition:transform .1s,box-shadow .1s}
+.presente:hover .abrir{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--tinta)}
+.mais{font-size:17px;color:var(--suave);margin:0 0 22px}
+@media(prefers-reduced-motion:reduce){.livro .capa,.livro .capa::after,.presente{animation:none;opacity:1;transform:none}}
+@media (max-width:900px){.presentes{grid-template-columns:1fr;max-width:380px;gap:40px}}
+
 @media (max-width:900px){
   .ecra.abre{padding:0 20px}
   .abre .grelha{grid-template-columns:1fr;min-height:0;gap:0}
@@ -310,26 +334,32 @@ body.fim .veu{opacity:.96}
   </div>
 </section>
 
-<section class="ecra" data-id="recusado-faturacao" data-fim>
+<section class="ecra largo" data-id="recusado-faturacao" data-fim>
   <div class="caixa">
-    <h2 class="com-sub"><span data-nome></span>, para já esta oferta não é para a <em data-empresa></em></h2>
-    <p class="sub">Temos poucas vagas para as 2 semanas grátis e damo-las às empresas mais próximas do nosso perfil de cliente, que hoje são as que faturam acima de 500 mil euros por ano. Na fase em que a sua empresa está, o que costuma trazer clientes mais depressa é um <b>site feito para gerar contactos</b>. É isso que fazemos na nossa oferta de websites.</p>
-    <a class="bob" href="https://oferta.vloom.pt/website/">Ver como funciona <span class="seta">→</span></a>
+    <h2 class="com-sub"><span data-nome></span>, as 2 semanas não são para já, mas temos um presente para si</h2>
+    <p class="sub">As vagas das 2 semanas grátis vão para empresas com faturação anual acima de 500 mil euros. Para não sair daqui de mãos a abanar, oferecemos-lhe os <b>3 guias que usamos com os nossos clientes</b>. São seus, é só clicar.</p>
+    <div class="presentes" data-presentes></div>
+    <p class="mais">E se procura um site que traga clientes, também o fazemos.</p>
+    <a class="bob" href="https://oferta.vloom.pt/website/">Ver a oferta de websites <span class="seta">→</span></a>
   </div>
 </section>
 
-<section class="ecra" data-id="recusado-decisor" data-fim>
+<section class="ecra largo" data-id="recusado-decisor" data-fim>
   <div class="caixa">
     <h2 class="com-sub">Obrigado, <span data-nome></span></h2>
     <p class="sub">As 2 semanas de gestão começam numa conversa em que combinamos com <b>quem decide o marketing</b> o que vamos publicar. Sem essa pessoa não conseguimos arrancar. Envie-lhe esta página para ser ela a candidatar a <span data-empresa></span>.</p>
+    <p class="mais">Entretanto, leve já os <b>3 guias que usamos com os nossos clientes</b>. São seus.</p>
+    <div class="presentes" data-presentes></div>
     <button class="bob" type="button" data-copiar>Copiar o link para enviar <span class="seta">→</span></button>
   </div>
 </section>
 
-<section class="ecra" data-id="recusado-momento" data-fim>
+<section class="ecra largo" data-id="recusado-momento" data-fim>
   <div class="caixa">
     <h2 class="com-sub">Sem a conversa não conseguimos começar</h2>
     <p class="sub">É nessa meia hora que conhecemos a <span data-empresa></span> e decidimos o que publicar nas 2 semanas. Sem ela, a equipa não tem como trabalhar as suas redes. Se conseguir arranjar 30 minutos, mesmo daqui a uns dias, escolha já o dia que lhe der jeito.</p>
+    <p class="mais">Entretanto, leve já os <b>3 guias que usamos com os nossos clientes</b>. São seus.</p>
+    <div class="presentes" data-presentes></div>
     <button class="bob" type="button" data-reconsiderar>Escolher um dia <span class="seta">→</span></button>
   </div>
 </section>
@@ -372,6 +402,16 @@ body.fim .veu{opacity:.96}
         var h = Math.sqrt(area / asp); h = Math.min(h, 46); i.style.height = h + 'px'; i.style.width = (h * asp) + 'px'; };
       i.src = 'assets/logos/' + l + '.webp'; f.appendChild(i); });
   })();
+
+  // os 3 guias de oferta em cada ecrã de quem fica de fora
+  var GUIAS = [
+    { capa: 'assets/guias/guia-ia-capa.jpg', titulo: 'IA para CEOs que já faturam milhões', link: 'https://drive.google.com/file/d/1fPx4bqWwnXMbBEEf6WGqWCyChxiaMW3Y/view' },
+    { capa: 'assets/guias/guia-google-ads-capa.jpg', titulo: 'Anúncios de pesquisa no Google que dão resultado', link: 'https://drive.google.com/file/d/1mWtjFu3sH3Ab2SzuJg1yEfSDp1KLhIrX/view' },
+    { capa: 'assets/guias/guia-marketing-conteudos-capa.jpg', titulo: 'Marketing de conteúdos que domina o seu nicho', link: 'https://oferta.vloom.pt/guia-marketing-conteudos/guia-marketing-conteudos-vloom.pdf' }
+  ];
+  document.querySelectorAll('[data-presentes]').forEach(function (cx) {
+    cx.innerHTML = GUIAS.map(function (g) { return '<a class="presente" href="' + g.link + '" target="_blank" rel="noopener"><div class="livro"><div class="capa" style="background-image:url(' + g.capa + ')"></div></div><b>' + g.titulo + '</b><span class="abrir">Abrir o guia <span class="seta">→</span></span></a>'; }).join('');
+  });
 
   function enviar(fase) {
     var d = Object.assign({ fase: fase, pagina: location.href, quando: new Date().toISOString() }, r, utms());
@@ -419,6 +459,7 @@ body.fim .veu{opacity:.96}
     setTimeout(function () { if (antigo) antigo.classList.remove('saiu'); }, 460);
     if (atual && !recuar) historico.push(atual);
     atual = el; preenche(); progresso(el);
+    document.querySelector('.logo').style.opacity = '';
     document.body.dataset.ecra = el.dataset.id; document.body.classList.toggle('fim', el.hasAttribute('data-fim'));
     el.querySelectorAll('.op').forEach(function (o) { o.classList.remove('escolhida'); });
     el.classList.add('ativo'); el.scrollTop = 0;
@@ -476,6 +517,9 @@ body.fim .veu{opacity:.96}
     if (campo && document.activeElement !== campo && ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey) campo.focus({ preventScroll: true });
     if (ev.key === 'Enter') { ev.preventDefault(); if (!ev.repeat) seguinte(); }
   });
+  // o logo fixo some quando o ecrã desce, para não ficar por cima do texto no telemóvel
+  var lg = document.querySelector('.logo');
+  ecras.forEach(function (e) { e.addEventListener('scroll', function () { if (e === atual) lg.style.opacity = e.scrollTop > 20 ? '0' : ''; }); });
   ecras.forEach(function (e) { e.inert = true; });
   mostra(ecras[0]);
 })();
