@@ -407,17 +407,17 @@ body.fim .veu{opacity:.96}
   })();
 
   // os 3 guias de oferta em cada ecrã de quem fica de fora
-  // texto por baixo de cada capa COMPLETA o título da capa, nunca o repete (Tiago, 04/12). Clicar DESCARREGA o PDF (download + Content-Disposition: attachment no vercel.json), nunca o abre (Tiago, 04/12).
+  // texto por baixo de cada capa COMPLETA o título da capa, nunca o repete (Tiago, 04/12). Clicar leva à LP do guia, onde a pessoa o descarrega (Tiago, 04/12: "tocar no link encaminha para a LP").
   var GUIAS = [
-    { capa: 'assets/guias/guia-ia-capa.jpg', pdf: 'assets/guias/guia-ia-vloom.pdf', nome: 'Guia Vloom IA para CEOs.pdf', texto: 'As ferramentas e os passos que usamos para pôr a IA a trabalhar no marketing e nas vendas.' },
-    { capa: 'assets/guias/guia-google-ads-capa.jpg', pdf: 'assets/guias/guia-google-ads-vloom.pdf', nome: 'Guia Vloom Google Ads.pdf', texto: 'Para aparecer no Google no momento em que o cliente procura o que vende.' },
-    { capa: 'assets/guias/guia-marketing-conteudos-capa.jpg', pdf: 'assets/guias/guia-marketing-conteudos-vloom.pdf', nome: 'Guia Vloom Marketing de Conteúdos.pdf', texto: 'Para publicar com intenção e tornar a sua marca a referência do seu setor.' },
-    { capa: 'assets/guias/guia-cold-outreach-capa.jpg', pdf: 'assets/guias/guia-cold-outreach-vloom.pdf', nome: 'Guia Vloom Cold Outreach.pdf', texto: 'Onde encontrar contactos, o que dizer na primeira chamada e quantas fazer para fechar um cliente.' }
+    { capa: 'assets/guias/guia-ia-capa.jpg', lp: 'https://oferta.vloom.pt/guia-ia/', texto: 'As ferramentas e os passos que usamos para pôr a IA a trabalhar no marketing e nas vendas.' },
+    { capa: 'assets/guias/guia-google-ads-capa.jpg', lp: 'https://oferta.vloom.pt/guia-google-ads/', texto: 'Para aparecer no Google no momento em que o cliente procura o que vende.' },
+    { capa: 'assets/guias/guia-marketing-conteudos-capa.jpg', lp: 'https://oferta.vloom.pt/guia-marketing-conteudos/', texto: 'Para publicar com intenção e tornar a sua marca a referência do seu setor.' },
+    { capa: 'assets/guias/guia-cold-outreach-capa.jpg', lp: 'https://vloom.pt/guia-cold-outreach-marketing-digital/', texto: 'Onde encontrar contactos, o que dizer na primeira chamada e quantas fazer para fechar um cliente.' }
   ];
   document.querySelectorAll('[data-presentes]').forEach(function (cx) {
     // o guia de IA "para CEOs que já faturam milhões" não faz sentido para quem fica de fora pela faturação (Tiago, 04/12)
     var lista = cx.getAttribute('data-presentes') === 'sem-ia' ? GUIAS.slice(1) : GUIAS.slice(0, 3);
-    cx.innerHTML = lista.map(function (g) { return '<a class="presente" href="' + g.pdf + '" download="' + g.nome + '"><div class="livro"><div class="capa" style="background-image:url(' + g.capa + ')"></div></div><p class="ptexto">' + g.texto + '</p><span class="descarregar">Descarregar guia grátis <span class="seta">↓</span></span></a>'; }).join('');
+    cx.innerHTML = lista.map(function (g) { return '<a class="presente" href="' + g.lp + '" target="_blank" rel="noopener"><div class="livro"><div class="capa" style="background-image:url(' + g.capa + ')"></div></div><p class="ptexto">' + g.texto + '</p><span class="descarregar">Descarregar guia grátis <span class="seta">↓</span></span></a>'; }).join('');
   });
 
   function enviar(fase) {
