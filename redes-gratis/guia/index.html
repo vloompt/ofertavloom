@@ -82,7 +82,7 @@ h1 em{font-style:normal;color:var(--laranja)}
   var nome = (d.nome || '').trim().split(' ')[0];
   if (nome) document.querySelector('[data-nome]').textContent = nome.charAt(0).toUpperCase() + nome.slice(1) + ', o seu guia';
   else document.querySelector('[data-nome]').textContent = 'o seu guia';
-  document.querySelector('[data-texto]').innerHTML = '<b>' + g.titulo + '</b>. ' + g.texto;
+  document.querySelector('[data-texto]').textContent = g.texto;
   document.querySelector('[data-capa]').style.backgroundImage = 'url(' + g.capa + ')';
   document.querySelector('[data-pdf]').href = g.pdf;
   document.querySelector('[data-outros]').innerHTML = Object.keys(G).filter(function (k) { return k !== slug; }).map(function (k) {
