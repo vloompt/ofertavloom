@@ -281,13 +281,12 @@ body.fim .veu{opacity:.96}
   </div>
 </section>
 
-<section class="ecra" data-id="presenca" data-tipo="texto" data-opcional>
+<section class="ecra" data-id="presenca" data-tipo="presenca">
   <div class="caixa">
     <h2>Qual é o Instagram ou o site da empresa?</h2>
     <input class="campo" name="presenca" autocomplete="url" placeholder="@empresa ou www.empresa.pt">
     <div class="erro"></div>
     <button class="bob" data-seguir>Continuar <span class="seta">→</span></button>
-    <button class="saltar" type="button" data-saltar>Ainda não temos</button>
   </div>
 </section>
 
@@ -432,6 +431,8 @@ body.fim .veu{opacity:.96}
     var v = inp.value.trim(), t = el.dataset.tipo;
     if (t === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return erro(el, 'Escreva um email válido.'), false;
     if (t === 'telemovel' && v.replace(/\D/g, '').length < 9) return erro(el, 'Escreva um número com 9 dígitos.'), false;
+    // Instagram ou site OBRIGATÓRIO (Tiago, 04/12: "tenho que pedir site e/ou IG, isto só assim não dá")
+    if (t === 'presenca' && !/^@[\w.]{2,}$/.test(v) && !/[a-z0-9-]+\.[a-z]{2,}/i.test(v)) return erro(el, 'Escreva o @ do Instagram ou o endereço do site.'), false;
     if (v.length < 2 && el.hasAttribute('data-opcional')) { erro(el, ''); r[inp.name] = ''; return true; }
     if (v.length < 2) return erro(el, 'Preencha para continuar.'), false;
     erro(el, ''); r[inp.name] = v; return true;
