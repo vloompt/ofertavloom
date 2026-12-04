@@ -446,12 +446,12 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   var esconde = function () {
     document.querySelectorAll('iframe').forEach(function (f) { var w = f.closest('.elementor-element') || f; w.style.display = 'none'; });
     var titulo = null;
-    document.querySelectorAll('.elementor-widget-heading, .elementor-widget-text-editor').forEach(function (e) {
+    document.querySelectorAll('.elementor-widget').forEach(function (e) {
+      if (!titulo && /Pedido aceite/i.test(e.textContent)) { titulo = e; return; }
       if (/Mas espere|Qual o melhor dia|Pré-agendamento|oferta especial/i.test(e.textContent)) e.style.display = 'none';
-      if (!titulo && /Pedido aceite/i.test(e.textContent)) titulo = e;
     });
     if (titulo && PDF[slug]) {
-      titulo.querySelectorAll('h1,h2,h3,p').forEach(function (h) { if (/Pedido aceite/i.test(h.textContent)) h.textContent = 'Pedido aceite: o seu guia está pronto.'; });
+      var h = titulo.querySelector('h1,h2,h3,h4,p') || titulo; h.textContent = 'Pedido aceite: o seu guia está pronto.';
       var b = document.createElement('div'); b.style.cssText = 'text-align:center;margin:34px auto 60px';
       b.innerHTML = '<a href="' + PDF[slug] + '" style="display:inline-block;background:#ff7b00;color:#fff;font:800 20px Montserrat,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:24px 44px;border:3px solid #050b2e;border-radius:16px;box-shadow:7px 7px 0 #050b2e">Descarregar o guia grátis ↓</a>';
       titulo.after(b);
