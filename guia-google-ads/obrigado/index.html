@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
+<script>
+/* Quem vem recusado da candidatura das redes grátis (origem=redes-gratis-fora) NÃO pode marcar reunião (Tiago, 04/12):
+   segue para o obrigado próprio, na linha da candidatura, sem vídeo nem calendário. */
+(function () {
+  if (new URLSearchParams(location.search).get('origem') !== 'redes-gratis-fora') return;
+  document.documentElement.style.visibility = 'hidden';
+  location.replace('/redes-gratis/guia/?g=' + location.pathname.split('/').filter(Boolean)[0]);
+})();
+</script>
+
 	<meta charset="UTF-8">
 		<title>Thankyou-Guia Google Ads &#8211; Vloom</title>
 <meta name='robots' content='max-image-preview:large' />
@@ -429,35 +439,6 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   var ck = function (n) { var m = document.cookie.match('(^|;)\\s*' + n + '=([^;]*)'); return m ? decodeURIComponent(m[2]) : ''; };
   fetch('/api/capi/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
     body: JSON.stringify({ eventName: 'Lead', eventId: d.eid, email: d.email, firstName: d.nome, fbp: ck('_fbp'), fbc: ck('_fbc'), sourceUrl: location.href, customData: { content_name: 'Como Criar Anúncios de Pesquisa em Google Ads' } }) }).catch(function () {});
-})();
-</script>
-<script>
-/* Quem chega aqui vindo da candidatura "2 semanas de redes grátis" e ficou de fora pela faturação NÃO pode marcar reunião
-   (Tiago, 04/12: um lead recusado marcou reunião por esta página). Esconde o vídeo e o calendário e dá o guia logo aqui. */
-(function () {
-  if (new URLSearchParams(location.search).get('origem') !== 'redes-gratis-fora') return;
-  var PDF = {
-    'guia-ia': 'https://drive.google.com/uc?export=download&id=1fPx4bqWwnXMbBEEf6WGqWCyChxiaMW3Y',
-    'guia-google-ads': 'https://drive.google.com/uc?export=download&id=1mWtjFu3sH3Ab2SzuJg1yEfSDp1KLhIrX',
-    'guia-marketing-conteudos': 'https://oferta.vloom.pt/guia-marketing-conteudos/guia-marketing-conteudos-vloom.pdf',
-    'guia-cold-outreach': 'https://drive.google.com/uc?export=download&id=1kAvN-_rV6egPB33rRzVSZQKQKMPnT3Un'
-  };
-  var slug = location.pathname.split('/').filter(Boolean)[0];
-  var esconde = function () {
-    document.querySelectorAll('iframe').forEach(function (f) { var w = f.closest('.elementor-element') || f; w.style.display = 'none'; });
-    var titulo = null;
-    document.querySelectorAll('.elementor-widget').forEach(function (e) {
-      if (!titulo && /Pedido aceite/i.test(e.textContent)) { titulo = e; return; }
-      if (/Mas espere|Qual o melhor dia|Pré-agendamento|oferta especial/i.test(e.textContent)) e.style.display = 'none';
-    });
-    if (titulo && PDF[slug]) {
-      var h = titulo.querySelector('h1,h2,h3,h4,p') || titulo; h.textContent = 'Pedido aceite: o seu guia está pronto.';
-      var b = document.createElement('div'); b.style.cssText = 'text-align:center;margin:34px auto 60px';
-      b.innerHTML = '<a href="' + PDF[slug] + '" style="display:inline-block;background:#ff7b00;color:#fff;font:800 20px Montserrat,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:24px 44px;border:3px solid #050b2e;border-radius:16px;box-shadow:7px 7px 0 #050b2e">Descarregar o guia grátis ↓</a>';
-      titulo.after(b);
-    }
-  };
-  if (document.readyState !== 'loading') esconde(); else document.addEventListener('DOMContentLoaded', esconde);
 })();
 </script>
 </body>
