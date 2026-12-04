@@ -170,7 +170,9 @@ body.fim .veu{opacity:.96}
 .presente:hover .abrir{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--tinta)}
 .mais{font-size:17px;color:var(--suave);margin:0 0 22px}
 @media(prefers-reduced-motion:reduce){.livro .capa,.livro .capa::after,.presente{animation:none;opacity:1;transform:none}}
-@media (max-width:900px){.presentes{grid-template-columns:1fr;max-width:380px;gap:40px}}
+
+.presentes.dois{grid-template-columns:repeat(2,1fr);max-width:720px}
+@media (max-width:900px){.presentes.dois,.presentes{grid-template-columns:1fr;max-width:380px;gap:40px}}
 
 @media (max-width:900px){
   .ecra.abre{padding:0 20px}
@@ -337,8 +339,8 @@ body.fim .veu{opacity:.96}
 <section class="ecra largo" data-id="recusado-faturacao" data-fim>
   <div class="caixa">
     <h2 class="com-sub"><span data-nome></span>, as 2 semanas não são para já, mas temos um presente para si</h2>
-    <p class="sub">As vagas das 2 semanas grátis vão para empresas com faturação anual acima de 500 mil euros. Para não sair daqui de mãos a abanar, oferecemos-lhe os <b>3 guias que usamos com os nossos clientes</b>. São seus, é só clicar.</p>
-    <div class="presentes" data-presentes></div>
+    <p class="sub">As vagas das 2 semanas grátis vão para empresas com faturação anual acima de 500 mil euros. Para não sair daqui de mãos a abanar, oferecemos-lhe os <b>2 guias que usamos com os nossos clientes</b>. São seus, é só clicar.</p>
+    <div class="presentes dois" data-presentes="sem-ia"></div>
     <p class="mais">E se procura um site que traga clientes, também o fazemos.</p>
     <a class="bob" href="https://oferta.vloom.pt/website/">Ver a oferta de websites <span class="seta">→</span></a>
   </div>
@@ -410,7 +412,9 @@ body.fim .veu{opacity:.96}
     { capa: 'assets/guias/guia-marketing-conteudos-capa.jpg', titulo: 'Marketing de conteúdos que domina o seu nicho', link: 'https://oferta.vloom.pt/guia-marketing-conteudos/guia-marketing-conteudos-vloom.pdf' }
   ];
   document.querySelectorAll('[data-presentes]').forEach(function (cx) {
-    cx.innerHTML = GUIAS.map(function (g) { return '<a class="presente" href="' + g.link + '" target="_blank" rel="noopener"><div class="livro"><div class="capa" style="background-image:url(' + g.capa + ')"></div></div><b>' + g.titulo + '</b><span class="abrir">Abrir o guia <span class="seta">→</span></span></a>'; }).join('');
+    // o guia de IA "para CEOs que já faturam milhões" não faz sentido para quem fica de fora pela faturação (Tiago, 04/12)
+    var lista = cx.getAttribute('data-presentes') === 'sem-ia' ? GUIAS.slice(1) : GUIAS;
+    cx.innerHTML = lista.map(function (g) { return '<a class="presente" href="' + g.link + '" target="_blank" rel="noopener"><div class="livro"><div class="capa" style="background-image:url(' + g.capa + ')"></div></div><b>' + g.titulo + '</b><span class="abrir">Abrir o guia <span class="seta">→</span></span></a>'; }).join('');
   });
 
   function enviar(fase) {
