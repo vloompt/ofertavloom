@@ -340,7 +340,7 @@ body.fim .veu{opacity:.96}
 <section class="ecra largo" data-id="recusado-faturacao" data-fim>
   <div class="caixa">
     <h2 class="com-sub"><span data-nome></span>, as 2 semanas não são para já, mas temos um presente para si</h2>
-    <p class="sub">As vagas das 2 semanas grátis vão preferencialmente para empresas com faturação anual acima de 1 milhão de euros. Mas, para não sair daqui de mãos a abanar, oferecemos-lhe <b>3 guias que usamos com os nossos clientes</b>. São seus, é só descarregar.</p>
+    <p class="sub">As vagas das 2 semanas grátis vão preferencialmente para empresas com faturação anual acima de 500 mil euros. Mas, para não sair daqui de mãos a abanar, oferecemos-lhe <b>3 guias que usamos com os nossos clientes</b>. São seus, é só descarregar.</p>
     <div class="presentes" data-presentes="sem-ia"></div>
     <p class="mais">Quer um site que lhe traga contactos todas as semanas? Temos uma oferta pensada para isso.</p>
     <a class="bob" href="https://oferta.vloom.pt/website/">Ver a oferta de websites <span class="seta">→</span></a>
@@ -371,8 +371,8 @@ body.fim .veu{opacity:.96}
 /* Envia para /api/redes-gratis (GHL da Vloom): fase "registo" no fim do telemóvel e fase
    "candidatura" no ecrã final, com o resultado. Marca Lead no registo e CandidaturaAceite em quem é
    pre-aceite, no pixel e na CAPI (o mesmo eventId dos dois lados, para a Meta nao contar a dobrar).
-   Regra: aceite se fatura ≥ 1 milhão (subiu de 500k a 04/12, ordem do Tiago) E decide (eu / eu e sócio) E diz que consegue a conversa de 30 min.
-   Abaixo de 1 milhão acaba logo na faturação. (Sem pergunta «quando quer começar»: quem reclama a oferta quer já: ordem dele, 19/11.)
+   Regra: aceite se fatura ≥ 500 mil (subiu a 1 milhão a 04/12 e voltou a 500 mil a 05/12, ordem do Tiago: «1 milhão é muito») E decide (eu / eu e sócio) E diz que consegue a conversa de 30 min.
+   Abaixo de 500 mil acaba logo na faturação. (Sem pergunta «quando quer começar»: quem reclama a oferta quer já: ordem dele, 19/11.)
    Armadilhas resolvidas: o ecrã que entra fica visível de imediato (senão o focus falha e o texto vai para a caixa anterior)
    e os ecrãs escondidos ficam inert. */
 (function () {
@@ -380,7 +380,7 @@ body.fim .veu{opacity:.96}
   var ecras = [].slice.call(document.querySelectorAll('.ecra'));
   var perguntas = ecras.filter(function (e) { return !e.hasAttribute('data-fim'); });
   var r = {}, atual = null, historico = [];
-  var ok500 = ['1-5m', '5m-mais'];
+  var ok500 = ['500k-1m', '1-5m', '5m-mais'];
 
   // «← Voltar» por baixo de cada pergunta (menos na abertura e na 1.ª)
   perguntas.slice(2).forEach(function (e) {
