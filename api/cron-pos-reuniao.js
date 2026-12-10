@@ -5,10 +5,13 @@ const pr = require('./_posreuniao.js');
 const PRAZO = 24 * 60 * 60 * 1000;
 
 module.exports = async function handler(req, res) {
-  const pendentes = await loja.listar('pr-pendente/', 500);
+  // Teste sem esperar um dia: ?k=<chave>&forcar=<contactId> trata só esse contacto como vencido.
+  const q = req.query || {};
+  const forcar = q.k === pr.CHAVE && pr.idValido(q.forcar) ? q.forcar : null;
+  const pendentes = await loja.listar(forcar ? `pr-pendente/${forcar}.json` : 'pr-pendente/', 500);
   const feitos = [];
   for (const b of pendentes) {
-    if (Date.now() - new Date(b.uploadedAt).getTime() < PRAZO) continue;
+    if (!forcar && Date.now() - new Date(b.uploadedAt).getTime() < PRAZO) continue;
     const c = b.pathname.split('/').pop().replace(/\.json$/, '');
     try {
       if (await pr.ultimaEscolha(c)) { await loja.apagar(b.url); continue; }
