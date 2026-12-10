@@ -93,7 +93,7 @@ h1{font-size:26px;font-weight:900;color:var(--mar);line-height:1.25}
 </main>
 <script>
 (function(){
-  var q=new URLSearchParams(location.search), c=q.get('c')||'', e=q.get('e')||'', k=q.get('k');
+  var q=new URLSearchParams(location.search), c=q.get('c')||'', e=(q.get('e')||'').replace(/ /g,'+'), k=q.get('k');
   var MOTIVOS={perfil:'Fora do perfil',outra:'Quer outra coisa que não vendemos',dinheiro:'Não tem dinheiro'};
   var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
   function nome(n){$$('.nome').forEach(function(el){el.textContent=n})}
