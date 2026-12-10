@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Porque não pediu proposta? · Vloom</title>
+<link rel="icon" href="/favicon-32.png">
+<style>
+@font-face{font-family:Gotham;src:url(/10reunioes/assets/fonts/gotham-book.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Gotham;src:url(/10reunioes/assets/fonts/gotham-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Gotham;src:url(/10reunioes/assets/fonts/gotham-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Gotham;src:url(/10reunioes/assets/fonts/gotham-black.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{--mar:#0f1d5a;--az:#2c86b8;--ceu:#77cef4;--verde:#2ecc71}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Gotham,Arial,sans-serif;background:var(--mar);color:#fff;min-height:100vh;
+ background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 22px)}
+.topo{padding:28px 24px 0;max-width:620px;margin:0 auto}
+.topo img{height:30px}
+main{max-width:620px;margin:22px auto 60px;padding:0 16px}
+.cartao{background:#f6f8fb;color:#222;border-radius:16px;padding:30px 26px 32px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+h1{font-size:26px;font-weight:900;color:var(--mar);line-height:1.25}
+.sub{color:#555;font-size:15px;margin:10px 0 22px;line-height:1.55}
+.grupo{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#8a8f99;margin:22px 0 10px}
+.bob{display:flex;justify-content:space-between;align-items:center;width:100%;border:3px solid var(--mar);
+ font-family:Gotham,Arial;font-weight:800;font-size:16px;text-transform:uppercase;padding:20px 22px;
+ margin-bottom:14px;cursor:pointer;box-shadow:7px 7px 0 var(--mar);transition:transform .08s,box-shadow .08s;text-align:left;color:var(--mar)}
+.bob:hover,.bob:active{transform:translate(4px,4px);box-shadow:3px 3px 0 var(--mar)}
+.bob .seta{font-size:22px;margin-left:12px;transition:transform .2s}
+.bob:hover .seta{transform:translateX(4px)}
+.bom{background:var(--verde);animation:abana 5s infinite}
+.mau{background:#fff}
+.bob[disabled]{opacity:.5;cursor:wait}
+@keyframes abana{0%,88%,100%{transform:none;filter:none}90%{transform:rotate(-1.2deg);filter:brightness(1.08)}93%{transform:rotate(1.2deg)}96%{transform:rotate(-.6deg)}}
+@media (prefers-reduced-motion:reduce){.bom{animation:none}}
+.ic{font-size:40px}
+.conf h2{font-size:24px;font-weight:900;color:var(--mar);margin:10px 0 8px;line-height:1.25}
+.conf p{font-size:16px;color:#444;line-height:1.6}
+.conf ul{margin:12px 0 0 20px;font-size:16px;color:#444;line-height:1.8}
+.conf.v{border-left:7px solid var(--verde);padding-left:18px}
+.conf.r{border-left:7px solid #8a8f99;padding-left:18px}
+.voltar{display:inline-block;margin-top:22px;font-size:15px;color:var(--az);font-weight:700;text-decoration:underline;cursor:pointer;background:none;border:0;font-family:inherit}
+.erro{background:#fdecea;color:#8a1c12;border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.5;margin-top:16px}
+.quando{font-size:13px;color:#8a8f99;margin-top:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="topo"><img src="/10reunioes/assets/logo-branco.svg" alt="Vloom"></div>
+<main>
+ <div class="cartao">
+  <section id="escolher" hidden>
+   <h1>Porque é que <span class="nome">este lead</span> não pediu proposta?</h1>
+   <p class="sub">Escolhe uma. O lead só recebe emails depois de escolheres.</p>
+   <div class="grupo">Vale a pena recuperar</div>
+   <button class="bob bom" data-e="bom">Lead bom, recuperar <span class="seta">→</span></button>
+   <div class="grupo">Lead mau · só newsletter</div>
+   <button class="bob mau" data-e="perfil">Fora do perfil <span class="seta">→</span></button>
+   <button class="bob mau" data-e="outra">Quer outra coisa que não vendemos <span class="seta">→</span></button>
+   <button class="bob mau" data-e="dinheiro">Não tem dinheiro <span class="seta">→</span></button>
+   <p class="quando">Se não escolheres nada em 24 horas, conta como lead bom e a recuperação arranca sozinha.</p>
+  </section>
+
+  <section id="feito-bom" class="conf v" hidden>
+   <div class="ic">✅</div>
+   <h2><span class="nome"></span> entrou na recuperação</h2>
+   <p>Recebe 5 emails, um por dia:</p>
+   <ul>
+    <li>o que ficou por dizer</li>
+    <li>é caro</li>
+    <li>agora não é a melhor altura</li>
+    <li>já tentámos, ou temos alguém interno</li>
+    <li>em que ponto ficamos?</li>
+   </ul>
+   <p class="quando auto" hidden>Escolhido sozinho: passaram 24 horas sem resposta.</p>
+   <button class="voltar">Enganei-me, voltar atrás</button>
+  </section>
+
+  <section id="feito-mau" class="conf r" hidden>
+   <div class="ic">📰</div>
+   <h2><span class="nome"></span> fica só na newsletter</h2>
+   <p>Motivo guardado: <b class="motivo"></b>.</p>
+   <ul>
+    <li>Saiu de todas as sequências</li>
+    <li>Passou para "Para Nutrição Cruzeiro"</li>
+    <li>Continua a receber as newsletters</li>
+   </ul>
+   <button class="voltar">Enganei-me, voltar atrás</button>
+  </section>
+
+  <div id="erro" class="erro" hidden></div>
+ </div>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), c=q.get('c'), k=q.get('k');
+  var MOTIVOS={perfil:'Fora do perfil',outra:'Quer outra coisa que não vendemos',dinheiro:'Não tem dinheiro'};
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  function nome(n){$$('.nome').forEach(function(el){el.textContent=n})}
+  function mostrar(id){['escolher','feito-bom','feito-mau'].forEach(function(s){$('#'+s).hidden=(s!==id)})}
+  function erro(t){var e=$('#erro');e.textContent=t;e.hidden=false}
+  function feito(escolha,origem){
+    if(escolha==='bom'){ $('.auto').hidden=(origem!=='automatico-24h'); mostrar('feito-bom'); }
+    else { $('.motivo').textContent=MOTIVOS[escolha]||escolha; mostrar('feito-mau'); }
+  }
+  if(!c||!k){ erro('Este link está incompleto. Abre-o a partir do email do aviso pós-reunião.'); return; }
+
+  fetch('/api/pos-reuniao/?c='+encodeURIComponent(c)+'&k='+encodeURIComponent(k),{cache:'no-store'})
+    .then(function(r){return r.json()})
+    .then(function(j){
+      if(!j.ok){ erro(j.erro==='link inválido'?'Este link não é válido.':'Não encontrei este contacto no GHL.'); return; }
+      nome(j.nome);
+      if(j.feita) feito(j.feita.escolha); else mostrar('escolher');
+    })
+    .catch(function(){ erro('Sem ligação. Tenta outra vez daqui a pouco.'); });
+
+  $$('.bob').forEach(function(b){
+    b.addEventListener('click',function(){
+      var e=b.getAttribute('data-e');
+      $$('.bob').forEach(function(x){x.disabled=true});
+      $('#erro').hidden=true;
+      fetch('/api/pos-reuniao/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:c,k:k,escolha:e})})
+        .then(function(r){return r.json()})
+        .then(function(j){
+          $$('.bob').forEach(function(x){x.disabled=false});
+          if(!j.ok){ erro('Não ficou gravado: '+(j.erro||'erro')+'. Tenta outra vez.'); return; }
+          feito(e,'tiago'); window.scrollTo(0,0);
+        })
+        .catch(function(){ $$('.bob').forEach(function(x){x.disabled=false}); erro('Sem ligação, não ficou gravado. Tenta outra vez.'); });
+    });
+  });
+  $$('.voltar').forEach(function(v){ v.addEventListener('click',function(){ mostrar('escolher'); window.scrollTo(0,0); }); });
+})();
+</script>
+</body>
+</html>
