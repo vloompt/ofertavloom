@@ -52,6 +52,13 @@ async function contacto(c) {
   return { id: c, nome, tags: k.tags || [] };
 }
 
+async function contactoPorEmail(email) {
+  if (!/^[^@\s]+@[^@\s]+$/.test(email)) return null;
+  const r = await ghl('GET', `/contacts/search/duplicate?locationId=${loc()}&email=${encodeURIComponent(email)}`);
+  const id = r.j?.contact?.id;
+  return id ? contacto(id) : null;
+}
+
 async function ultimaEscolha(c) {
   const blobs = await loja.listar(`pr-escolha/${c}/`, 200);
   if (!blobs.length) return null;
@@ -138,4 +145,4 @@ async function aplicar(c, escolha, origem = 'tiago') {
   return log;
 }
 
-module.exports = { CHAVE, ESCOLHAS, idValido, contacto, ultimaEscolha, marcarAberta, aplicar };
+module.exports = { CHAVE, ESCOLHAS, idValido, contacto, contactoPorEmail, ultimaEscolha, marcarAberta, aplicar };
