@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Geração de reuniões para empresas · Vloom</title>
+<meta name="description" content="Marcamos reuniões com potenciais clientes na sua agenda. Paga a montagem uma vez e a mensalidade só arranca com 10 reuniões realizadas.">
+<style>
+@font-face{font-family:Gotham;src:url(/10reunioes/assets/fonts/gotham-book.woff2)format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Gotham;src:url(/10reunioes/assets/fonts/gotham-medium.woff2)format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Gotham;src:url(/10reunioes/assets/fonts/gotham-bold.woff2)format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Gotham;src:url(/10reunioes/assets/fonts/gotham-black.woff2)format("woff2");font-weight:800;font-display:swap}
+:root{--tinta:#1b1740;--texto:#474463;--claro:#f5f3fa;--regua:#dcd8e8;--roxo:#8d489b;--roxo-esc:#743a80;--noite:#252158;--azul:#77cef4;--estrela:#f0a020}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Gotham,"Helvetica Neue",Helvetica,Arial,sans-serif;background:#fff;color:var(--texto);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block;height:auto}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+.alt{background:var(--claro)}
+h1{font-size:clamp(33px,4.2vw,50px);font-weight:800;line-height:1.08;letter-spacing:-.028em;color:#fff;text-wrap:balance}
+h2{font-size:clamp(27px,3.3vw,40px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--tinta);text-wrap:balance;margin-bottom:22px}
+h3{font-size:clamp(20px,2vw,24px);font-weight:800;line-height:1.25;letter-spacing:-.015em;color:var(--tinta);margin-bottom:12px}
+p+p{margin-top:16px}
+b,strong{color:var(--tinta);font-weight:700}
+.texto{max-width:760px}
+ul.pontos{list-style:none;margin:18px 0}
+ul.pontos li{position:relative;padding-left:24px;margin-bottom:9px}
+ul.pontos li::before{content:"";position:absolute;left:3px;top:.68em;width:8px;height:8px;background:var(--roxo);border-radius:2px}
+
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--regua)}
+.hd{display:flex;align-items:center;gap:30px;height:76px}
+.hd .lg{height:34px;width:auto}
+.hd nav{margin-left:auto;display:flex;gap:28px}
+.hd nav a{font-size:14.5px;font-weight:500;color:var(--texto);text-decoration:none}
+.hd nav a:hover{color:var(--roxo)}
+.hd .mini{background:var(--roxo);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:13px 20px;border-radius:9px;white-space:nowrap}
+.faixa{background:var(--noite);padding:52px 0 54px}
+.faixa .tx{max-width:600px}
+.topo{display:flex;align-items:center;gap:16px;margin-top:28px;color:#d9d6ee;font-size:15px;line-height:1.45}
+.topo .caras{display:flex;flex:none}
+.topo img{width:46px;height:46px;border-radius:50%;border:2px solid var(--noite);margin-left:-12px;object-fit:cover}
+.topo img:first-child{margin-left:0}
+.topo b{color:#fff}
+.faixa p{color:#d9d6ee;font-size:clamp(17px,1.8vw,21px);line-height:1.55;margin-top:18px;max-width:780px}
+.faixa p b{color:#fff}
+
+.bob{display:inline-flex;align-items:center;justify-content:center;gap:16px;background:var(--roxo);color:#fff;text-decoration:none;cursor:pointer;font-family:inherit;font-size:clamp(17px,1.6vw,20px);font-weight:800;line-height:1.2;padding:25px 44px;border:0;border-radius:12px;box-shadow:0 6px 0 #5a2c64;transition:transform .12s,box-shadow .12s,background .15s}
+.bob:hover{background:var(--roxo-esc)}
+.bob:active{transform:translateY(5px);box-shadow:0 1px 0 #5a2c64}
+.bob:focus-visible,.mini:focus-visible,summary:focus-visible,.play:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.cta{margin-top:44px;display:flex;align-items:center;gap:38px;flex-wrap:wrap}
+.voz{display:flex;gap:16px;align-items:flex-start;flex:1 1 380px;max-width:600px}
+.voz img,.voz .ini{width:58px;height:58px;border-radius:50%;flex:none;object-fit:cover}
+.voz .ini{background:var(--noite);color:#fff;font-weight:800;font-size:21px;display:grid;place-items:center}
+.voz p{font-size:15.5px;line-height:1.55;color:var(--tinta)}
+.voz .q{display:block;font-size:13.5px;color:var(--texto);margin-top:4px}
+.est{color:var(--estrela);letter-spacing:2px;font-size:15px;line-height:1.2;display:block;margin-bottom:3px}
+
+.abre{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:0 64px;align-items:start}
+.abre .a{grid-column:1}.abre .b{grid-column:1}
+.abre form{grid-column:2;grid-row:1/span 2;margin-top:-330px;position:relative;z-index:2}
+form{background:#fff;border:1px solid var(--regua);border-top:7px solid var(--roxo);border-radius:14px;padding:30px 30px 26px;box-shadow:0 18px 50px rgba(37,33,88,.13)}
+form h2{font-size:26px;margin-bottom:8px}
+form .sub{font-size:15px;line-height:1.55;margin-bottom:18px}
+.fld{margin-bottom:13px}
+.fld label{display:block;font-size:14px;font-weight:700;color:var(--tinta);margin-bottom:5px}
+.fld input{width:100%;height:51px;border:1.5px solid #bdb8d0;border-radius:8px;background:#fff;padding:0 14px;font:500 16px/1 Gotham,Arial,sans-serif;color:var(--tinta)}
+.fld input:focus{outline:0;border-color:var(--roxo);box-shadow:0 0 0 3px rgba(141,72,155,.18)}
+.fld .erro{display:none;color:#b3261e;font-size:13.5px;line-height:1.4;margin-top:5px}
+.fld.mau input{border-color:#b3261e}.fld.mau .erro{display:block}
+.fld small{display:block;font-size:13px;line-height:1.4;margin-top:5px}
+form .bob{width:100%;padding:21px 16px;font-size:18px;margin-top:6px}
+.bob[disabled]{opacity:.65;cursor:default}
+.rgpd{font-size:12.5px;line-height:1.5;margin-top:16px;text-align:center}
+.rgpd a{color:inherit}
+
+.marcas{padding:40px 0 46px;border-top:1px solid var(--regua);border-bottom:1px solid var(--regua)}
+.marcas p{font-weight:700;color:var(--tinta);margin-bottom:24px}
+.marcas ul{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);gap:28px 34px;align-items:center}
+.marcas img{height:44px;width:100%;object-fit:contain;opacity:.78}
+
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+figure figcaption{font-size:14px;line-height:1.5;margin-top:12px}
+.moldura{border:1px solid var(--regua);border-radius:10px;overflow:hidden;box-shadow:0 14px 40px rgba(37,33,88,.12)}
+
+.caso{display:grid;grid-template-columns:250px 1fr;gap:34px;align-items:center;padding:26px 0;border-top:1px solid var(--regua)}
+.caso:last-of-type{border-bottom:1px solid var(--regua)}
+.caso img{border-radius:9px;width:100%}
+.caso .setor{font-size:14.5px}
+.caso .res{font-size:clamp(21px,2.3vw,28px);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--roxo);margin:4px 0 6px}
+.caso p{margin:0;font-size:16px;line-height:1.6}
+
+.conta{list-style:none;margin:34px 0 0}
+.conta li{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:22px;align-items:baseline;padding:13px 0;border-top:1px solid var(--regua)}
+.conta .n{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.03em;color:var(--roxo);line-height:1.1;white-space:nowrap}
+.video{position:relative;border-radius:12px;overflow:hidden;background:var(--noite);aspect-ratio:16/9}
+.video img,.video video{width:100%;height:100%;object-fit:cover}
+.video video{object-fit:contain}
+.play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
+.play::before{content:"";position:absolute;left:18px;bottom:18px;width:66px;height:66px;border-radius:50%;background:var(--roxo);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.play::after{content:"";position:absolute;left:43px;bottom:38px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff}
+
+.canal{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;padding:44px 0;border-top:1px solid var(--regua)}
+.canal.so{grid-template-columns:1fr}
+.canal.so>div{max-width:760px}
+.canal .alto{max-height:400px;width:auto;margin:0 auto}
+
+.guias{position:relative;aspect-ratio:1.45}
+.guias img{position:absolute;width:66%;border-radius:8px;box-shadow:0 10px 28px rgba(27,23,64,.28)}
+.guias img:nth-child(1){left:0;bottom:0;z-index:3}
+.guias img:nth-child(2){left:17%;top:23%;z-index:2}
+.guias img:nth-child(3){right:0;top:0}
+
+.etapas{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:38px}
+.etapas .g{display:block;font-size:92px;font-weight:800;line-height:.9;letter-spacing:-.06em;color:var(--roxo);margin-bottom:18px}
+.etapas p{font-size:16px;line-height:1.6}
+
+.deps{display:grid;grid-template-columns:1fr 1fr;gap:44px 40px;margin-top:36px}
+.deps blockquote{font-size:18px;line-height:1.5;color:var(--tinta);font-style:italic;margin:16px 0 8px}
+.deps .q{font-size:15px}
+.google{margin-top:58px}
+.google h3{margin-bottom:24px}
+.revs{columns:3;column-gap:40px}
+.revs li{list-style:none;break-inside:avoid;padding:0 0 28px}
+.revs p{font-size:15.5px;line-height:1.6;color:var(--tinta)}
+.revs span.q{font-size:14px}
+
+details{border-top:1px solid var(--regua)}
+details:last-of-type{border-bottom:1px solid var(--regua)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font-size:18.5px;font-weight:700;color:var(--tinta);line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;font-weight:500;line-height:1;color:var(--roxo);flex:none}
+details[open] summary::after{content:"\2212"}
+details p{max-width:800px;padding-bottom:24px}
+
+.fim{background:var(--noite);padding:76px 0 0;overflow:hidden}
+.fim .duas{grid-template-columns:1.5fr 1fr;align-items:end}
+.fim h2{color:#fff}.fim p,.fim li{color:#d9d6ee}.fim b{color:#fff}
+.fim .tx{padding-bottom:76px}
+.fim ul.pontos li::before{background:var(--azul)}
+.fim .foto{max-height:510px;width:auto;margin:0 auto;object-fit:cover;object-position:top}
+.fim figure{height:480px;overflow:hidden}
+.certs{display:flex;align-items:center;gap:16px;margin-top:38px;font-size:15px;color:#d9d6ee}
+.certs img{height:62px;width:auto}
+footer{background:#1b1740;color:#bdb8dc;font-size:14.5px;padding:34px 0}
+footer .wrap{display:flex;gap:14px 34px;flex-wrap:wrap;align-items:center}
+footer img{height:28px;width:auto}
+footer a{color:#fff}
+footer .leg{margin-left:auto}
+.fixo{display:none}
+
+@media(max-width:960px){
+  .hd nav{display:none}.hd .mini{margin-left:auto}
+  .abre{grid-template-columns:1fr;gap:34px}.abre .a,.abre .b,.abre form{grid-column:1;grid-row:auto}.abre form{margin-top:0;order:-1}
+  .marcas ul{grid-template-columns:repeat(4,1fr)}
+  .duas,.canal,.fim .duas{grid-template-columns:1fr;gap:34px}
+  .etapas{grid-template-columns:1fr 1fr}
+  .revs{columns:2}
+  .fim .tx{padding-bottom:0}
+}
+@media(max-width:640px){
+  body{font-size:16.5px;padding-bottom:84px}
+  section{padding:56px 0}.wrap{padding:0 20px}
+  .hd{height:64px}.hd .lg{height:28px}.hd .mini{padding:11px 15px;font-size:13.5px}
+  .faixa{padding:30px 0 32px}.topo{margin-top:20px;font-size:14px}.topo img{width:40px;height:40px}
+  section:has(.abre){padding-top:24px}
+  form{padding:24px 20px 22px}
+  .marcas img{height:34px}.marcas ul{gap:24px 20px}
+  .caso{grid-template-columns:1fr;gap:16px}
+  .conta li{grid-template-columns:1fr;gap:4px}
+  .etapas{grid-template-columns:1fr;gap:30px}.etapas .g{font-size:76px;margin-bottom:12px}
+  .deps{grid-template-columns:1fr}.revs{columns:1}
+  .cta{gap:28px;margin-top:34px}.cta .bob{width:100%;padding:22px 14px}
+  .voz{flex-basis:100%}
+  footer .leg{margin-left:0}
+  .fixo{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--regua);padding:10px 14px calc(14px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .2s}
+  .fixo.on{transform:none}
+  .fixo .bob{width:100%;padding:17px 12px;font-size:16.5px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','441661273501928');fbq('track','PageView');
+window.vloomFb={
+  cookie:function(n){var m=document.cookie.match('(^|;)\\s*'+n+'=([^;]*)');return m?decodeURIComponent(m[2]):'';},
+  id:function(){return 'v'+Date.now()+'-'+Math.random().toString(36).slice(2,10);},
+  capi:function(d){try{d.fbp=this.cookie('_fbp');d.fbc=this.cookie('_fbc');d.sourceUrl=location.href;
+    return fetch('/api/capi/',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+  }catch(e){return Promise.resolve();}}
+};
+</script>
+<!-- /Meta Pixel -->
+</head>
+<body>
+
+<header><div class="wrap hd">
+  <img class="lg" src="/10reunioes/assets/logo.svg" alt="Vloom">
+  <nav aria-label="Nesta página"><a href="#modelo">Como funciona</a><a href="#casos">Casos</a><a href="#testemunhos">Testemunhos</a><a href="#perguntas">Perguntas</a></nav>
+  <a class="mini" href="#formulario">Quero reuniões</a>
+</div></header>
+
+<main>
+<div class="faixa"><div class="wrap">
+  <div class="tx"><h1>Geração de reuniões com potenciais clientes</h1>
+  <p>Outras agências entregam contactos. A Vloom entrega <b>reuniões realizadas</b> e a mensalidade só arranca quando tiver 10.</p>
+  <div class="topo"><span class="caras"><img src="/10reunioes/assets/caras/thierry.jpg" alt=""><img src="/10reunioes/assets/caras/ines.jpg" alt=""><img src="/10reunioes/assets/caras/joao.jpg" alt=""><img src="/10reunioes/assets/caras/anita.jpg" alt=""></span><span><span class="est" aria-hidden="true">★★★★★</span><b>32 avaliações no Google</b>, classificação "Excelente"</span></div></div>
+</div></div>
+
+<section><div class="wrap abre">
+  <div class="a">
+    <h2>Quer a agenda cheia de reuniões com quem pode comprar?</h2>
+    <p>Na Vloom, uma lead só conta quando se senta à mesa consigo. Por isso, em vez de uma lista de telefones, <b>marcamos reuniões na sua agenda</b> com pessoas que pediram para falar com a sua empresa.</p>
+  </div>
+
+  <form id="formulario" action="/10reunioes-marcar/" method="post" novalidate>
+    <h2>Peça as suas primeiras 10 reuniões</h2>
+    <p class="sub">A seguir escolhe o dia e a hora. São <b>15 minutos por videochamada</b>, grátis, para fazermos a conta com os seus números.</p>
+    <div class="fld"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome"><span class="erro" id="e-nome">Falta o seu nome.</span></div>
+    <div class="fld"><label for="empresa">Empresa</label><input id="empresa" name="empresa" type="text" autocomplete="organization" required aria-describedby="e-empresa"><span class="erro" id="e-empresa">Falta o nome da empresa.</span></div>
+    <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="erro" id="e-email">Falta o seu email.</span></div>
+    <div class="fld"><label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-telefone"><span class="erro" id="e-telefone">Falta o seu telefone.</span><small>Serve só para combinarmos esta conversa.</small></div>
+    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><input type="text" name="cx_ref" tabindex="-1" autocomplete="off" value=""></div>
+    <button class="bob" type="submit">Quero reuniões na agenda</button>
+    <p class="rgpd">Ao enviar, aceita a nossa <a href="https://vloom.pt/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+  </form>
+
+  <div class="b">
+    <p style="margin-top:26px">Já trouxemos clientes a empresas de <b>setores muito diferentes</b>:</p>
+    <ul class="pontos">
+      <li><b>Formação profissional:</b> Bwizer e Formação Ativa</li>
+      <li><b>Saúde:</b> Clínica da Avenida e Hospital Veterinário de Lisboa</li>
+      <li><b>Condução e TVDE:</b> Segurança Máxima</li>
+      <li><b>Hotelaria:</b> Sheraton Lisboa Hotel &amp; Spa</li>
+      <li><b>Comércio e moda:</b> Try Moto e Casa das Peles</li>
+      <li><b>Cosmética profissional:</b> Ecobeauty</li>
+      <li><b>Software e serviços para empresas</b></li>
+    </ul>
+    <p>Trabalhamos com empresas que faturam mais de 500 mil euros por ano e que têm alguém para atender as reuniões.</p>
+    <div class="voz" style="margin-top:32px"><img src="/10reunioes/assets/caras/thierry.jpg" alt="Thierry Henrot"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Trabalhar com a Vloom é diferente de trabalhar com outras agências: funciona maravilhosamente bem."<span class="q"><b>Thierry Henrot</b>, Sheraton Lisboa</span></p></div>
+  </div>
+</div></section>
+
+<div class="marcas"><div class="wrap">
+  <p>Marcas que já trabalharam connosco</p>
+  <ul id="marcas"></ul>
+</div></div>
+
+<section id="modelo" class="alt"><div class="wrap">
+  <h2>Como funciona o modelo?</h2>
+  <div class="texto">
+    <p>Montamos a máquina toda: os anúncios, os vídeos, a página, o programa onde ficam os contactos, as mensagens de seguimento e os guiões para a sua equipa. <b>O dinheiro dos anúncios já está incluído na mensalidade.</b></p>
+    <p>Paga a montagem uma única vez. Depois disso, <b>a mensalidade só arranca quando existirem 10 reuniões em que a pessoa apareceu</b>.</p>
+    <p>Quem falta fica fora da conta. No fim mostramos-lhe as dez, com nome e data.</p>
+  </div>
+  <div class="cta"><a class="bob" href="#formulario">Quero as minhas 10 reuniões</a>
+    <div class="voz"><img src="/10reunioes/assets/caras/nuno.jpg" alt="Nuno Diniz"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Temos colaborado com a Vloom ao longo dos últimos três anos e só podemos destacar o sucesso desta parceria."<span class="q"><b>Nuno Diniz</b>, Morebiz</span></p></div></div>
+</div></section>
+
+<section id="casos"><div class="wrap">
+  <h2>O que já fizemos por outras empresas</h2>
+  <p class="texto" style="margin-bottom:36px">Clientes com nome, resultados publicados e o período em que aconteceram.</p>
+  <div class="caso"><img src="assets/caso-formcaoativa.jpg" alt="Formação Ativa" loading="lazy"><div><p class="setor"><b>Formação Ativa</b>, formação profissional</p><p class="res">Quase 10 mil leads num ano</p><p>As vendas subiram entre 200% e 300%. A escola pediu-nos mais dois sistemas iguais.</p></div></div>
+  <div class="caso"><img src="assets/caso-hvl2025.jpg" alt="Hospital Veterinário de Lisboa" loading="lazy"><div><p class="setor"><b>Hospital Veterinário de Lisboa</b>, saúde animal</p><p class="res">Mais de 30 mil chamadas para marcar consulta</p><p>Em cinco anos. Antes disso, a internet não lhes trazia marcações.</p></div></div>
+  <div class="caso"><img src="assets/caso-Display20259.jpg" alt="Segurança Máxima" loading="lazy"><div><p class="setor"><b>Segurança Máxima</b>, escolas de condução</p><p class="res">5 vezes o investimento de volta</p><p>Num só curso entraram 3.277 leads em três meses.</p></div></div>
+  <div class="caso"><img src="assets/caso-Display20252.jpg" alt="CAB, Clínica da Avenida" loading="lazy"><div><p class="setor"><b>CAB, Clínica da Avenida</b>, clínica dentária em Barcelos</p><p class="res">1.302 leads em nove meses</p><p>Para implantes dentários, só em Barcelos e arredores.</p></div></div>
+  <div class="caso"><img src="assets/caso-Display20256.jpg" alt="Anita Santos Rubin" loading="lazy"><div><p class="setor"><b>Anita Santos Rubin</b>, escola de dança</p><p class="res">7 vezes o investimento no primeiro mês</p><p>Entraram mais de 70 alunas novas nas aulas online.</p></div></div>
+  <div class="caso"><img src="assets/caso-Display202510.jpg" alt="Ecobeauty" loading="lazy"><div><p class="setor"><b>Ecobeauty</b>, formação para cabeleireiros</p><p class="res">588 leads em cinco meses</p><p>A 6,05 € cada uma, em cidades como Porto, Lisboa e Leiria.</p></div></div>
+  <div class="cta"><a class="bob" href="#formulario">Quero ser o próximo caso</a>
+    <div class="voz"><span class="ini" aria-hidden="true">J</span><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Uma agência focada nos resultados, uma equipa proactiva e dinâmica."<span class="q"><b>José Pedro Farinha</b>, avaliação no Google</span></p></div></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="duas">
+    <div>
+      <h2>O que é, para nós, uma lead qualificada?</h2>
+      <p>Quase todas as agências chamam lead a um nome, um email e um telefone. Depois sobra para a sua equipa ligar, insistir e descobrir quem nem sequer atende.</p>
+      <p>Para nós, <b>lead qualificada é uma reunião</b>. Só lhe chamamos isso quando a pessoa:</p>
+      <ul class="pontos">
+        <li>tem o problema que a sua empresa resolve</li>
+        <li>respondeu às perguntas que definimos consigo</li>
+        <li>escolheu o dia e a hora</li>
+        <li><b>apareceu</b></li>
+      </ul>
+    </div>
+    <figure><div class="moldura"><img src="assets/pagina-bwizer-health.jpg" width="1280" height="800" alt="Página de marcação da Bwizer Health, com formulário" loading="lazy"></div><figcaption>Uma página de marcações feita por nós, para a Bwizer Health, no Porto.</figcaption></figure>
+  </div>
+  <div class="cta"><a class="bob" href="#formulario">Quero reuniões, não contactos</a>
+    <div class="voz"><img src="assets/bernardo.jpg" alt="Bernardo Caria"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Saber que um paciente veio deste serviço, que foi contactado, marcou e avançou para tratamento, permite-nos perceber o retorno do investimento."<span class="q"><b>Bernardo Caria</b>, CAB, Clínica da Avenida</span></p></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Porque é que a reunião vale mais do que o contacto?</h2>
+  <p class="texto">Porque é na conversa que se vende. O caso da Bwizer mostra a conta inteira: do contacto à chamada marcada e da chamada à venda.</p>
+  <div class="duas" style="margin-top:36px">
+    <div class="video" data-v="/simulador/chave-na-mao/_wp/bwizer-caso.mp4"><img src="/simulador/chave-na-mao/_wp/bwizer-capa-hugo-zoom.jpg" alt="Caso de estudo da Bwizer" loading="lazy"><button class="play" type="button" aria-label="Ver o caso da Bwizer em vídeo"></button></div>
+    <ul class="conta" style="margin-top:0">
+      <li><span class="n">928</span><span>pessoas pediram informações</span></li>
+      <li><span class="n">46%</span><span>marcaram chamada com a equipa</span></li>
+      <li><span class="n">26</span><span>inscreveram-se</span></li>
+      <li><span class="n">34.757 €</span><span>em inscrições, com <b>3.777 € de anúncios</b></span></li>
+    </ul>
+  </div>
+  <p style="margin-top:24px;font-size:15px">São 9 euros em inscrições por cada euro em anúncios. A conta compara com o dinheiro dos anúncios, sem os nossos honorários.</p>
+  <div class="cta"><a class="bob" href="#formulario">Fazer a conta com os meus números</a>
+    <div class="voz"><span class="ini" aria-hidden="true">H</span><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Profissionais. Sabem do que falam e executam."<span class="q"><b>Hugo Belchior</b>, fundador da Bwizer, avaliação no Google</span></p></div></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>De onde vêm as reuniões?</h2>
+  <p class="texto" style="margin-bottom:36px">Usamos quatro caminhos ao mesmo tempo. O peso de cada um depende de quem é o seu cliente e de como ele compra.</p>
+  <div class="canal"><div><h3>1. Google: quem já anda à procura</h3><p>Quando alguém escreve no Google aquilo que a sua empresa vende, já tem o problema e quer resolvê-lo. Aparecemos nesse momento e levamos a pessoa para uma página com um só objetivo: marcar.</p><p>Na Segurança Máxima, o Google trouxe <b>12,6 mil leads em 17 meses, a 1,12 € cada uma</b>.</p></div><img class="alto" src="assets/google-seg-maxima.webp" alt="Resultados da campanha de Google da Segurança Máxima: 12,6 mil conversões a 1,12 euros" loading="lazy"></div>
+  <div class="canal"><div><h3>2. Facebook e Instagram: quem ainda não sabe que precisa</h3><p>Muitos dos seus melhores clientes ainda não foram ao Google. Chegamos até eles com vídeo, fotografia e design feitos por nós.</p><p>Testamos muito e ficamos com o que traz marcações. Só para um curso da Bwizer foram <b>mais de 230 anúncios em sete meses</b>.</p></div><img src="assets/anuncios.webp" alt="Anúncios feitos pela Vloom" loading="lazy"></div>
+  <div class="canal so"><div><h3>3. Email, SMS e WhatsApp: quem ainda não marcou</h3><p>A maior parte das pessoas não marca à primeira. Durante os dias seguintes recebem mensagens que respondem às dúvidas e lembram a hora da reunião, sem trabalho para a sua equipa.</p><p>Na Segurança Máxima, <b>metade das pessoas abre os emails</b> desta sequência.</p></div></div>
+  <div class="canal"><div><h3>4. A sua equipa: quem atende o telefone</h3><p>É aqui que muitas vendas se perdem. Por isso ouvimos como a sua equipa trabalha hoje e entregamos os guiões da primeira chamada e da reunião, com resposta às objeções mais comuns.</p></div><div class="guias"><img src="/10reunioes/assets/produto/capa-reuniao.jpg" alt="Guia: como conduzir a primeira reunião" loading="lazy"><img src="/10reunioes/assets/produto/capa-objecoes.jpg" alt="Guia: como responder a um não" loading="lazy"><img src="/10reunioes/assets/produto/capa-nutricao.jpg" alt="Guia: como aproveitar os leads" loading="lazy"></div></div>
+  <div class="cta" style="margin-top:16px"><a class="bob" href="#formulario">Quero encher a minha agenda</a>
+    <div class="voz"><span class="ini" aria-hidden="true">S</span><p><span class="est" aria-label="5 estrelas">★★★★★</span>"A vloom posiciona-se como um verdadeiro parceiro, procurando as melhores soluções e com maior potencial de concretização para cada cliente."<span class="q"><b>Sérgio Simões</b>, avaliação no Google</span></p></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>As etapas até à reunião</h2>
+  <p class="texto">Cada pessoa passa por quatro etapas. Acompanha tudo no telemóvel ou no computador. Só a última entra na conta das 10.</p>
+  <ol class="etapas">
+    <li><span class="g">1</span><h3>Contacto</h3><p>A pessoa viu o anúncio e deixou os dados. Muitas agências param aqui.</p></li>
+    <li><span class="g">2</span><h3>Perfil certo</h3><p>Respondeu às perguntas e encaixa no cliente que procura.</p></li>
+    <li><span class="g">3</span><h3>Reunião marcada</h3><p>Escolheu dia e hora. Recebe lembretes até lá.</p></li>
+    <li><span class="g">4</span><h3>Reunião realizada</h3><p><b>Apareceu e falou consigo.</b> Esta é a que conta.</p></li>
+  </ol>
+  <div class="cta"><a class="bob" href="#formulario">Quero começar já</a>
+    <div class="voz"><span class="ini" aria-hidden="true">F</span><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Muito satisfeito, rapido em respostas."<span class="q"><b>Frederic Peijnenburg</b>, avaliação no Google</span></p></div></div>
+</div></section>
+
+<section id="testemunhos" class="alt"><div class="wrap">
+  <h2>É isto que os nossos clientes dizem de nós</h2>
+  <div class="deps">
+    <div><div class="video" data-v="assets/joao.mp4"><img src="/10reunioes/assets/caras/joao-poster.jpg" alt="João Matos" loading="lazy"><button class="play" type="button" aria-label="Ver o testemunho de João Matos"></button></div><blockquote>"Com a Vloom posso dizer que aumentei as vendas que tinha em pelo menos 200 a 300%."</blockquote><p class="q"><b>João Matos</b>, fundador da Formação Ativa</p></div>
+    <div><div class="video" data-v="assets/thierry.mp4"><img src="/10reunioes/assets/caras/thierry-poster.jpg" alt="Thierry Henrot" loading="lazy"><button class="play" type="button" aria-label="Ver o testemunho de Thierry Henrot"></button></div><blockquote>"Trocamos emails e chamadas a qualquer hora do dia sobre o que está a acontecer no hotel."</blockquote><p class="q"><b>Thierry Henrot</b>, Sheraton Lisboa</p></div>
+    <div><div class="video" data-v="assets/ines.mp4"><img src="/10reunioes/assets/caras/ines-poster.jpg" alt="Inês Gonçalves" loading="lazy"><button class="play" type="button" aria-label="Ver o testemunho de Inês Gonçalves"></button></div><blockquote>"Acho que o resultado tem sido muito positivo, não trocaríamos de agência."</blockquote><p class="q"><b>Inês Gonçalves</b>, Casa das Peles e Try Moto</p></div>
+    <div><div class="video" data-v="assets/anita.mp4"><img src="/10reunioes/assets/caras/anita-poster.jpg" alt="Anita Santos Rubin" loading="lazy"><button class="play" type="button" aria-label="Ver o testemunho de Anita Santos Rubin"></button></div><blockquote>"Hoje a minha principal fonte de renda são as aulas online, graças ao marketing digital da Vloom."</blockquote><p class="q"><b>Anita Santos Rubin</b>, escola de dança</p></div>
+  </div>
+  <div class="google">
+    <h3>32 avaliações no Google, com classificação "Excelente"</h3>
+    <ul class="revs">
+      <li><span class="est" aria-label="5 estrelas">★★★★★</span><p>"Uma equipa muito competente, que demonstra paixão pelo que faz e um verdadeiro compromisso com os resultados."</p><span class="q"><b>Ruben Guerra</b></span></li>
+      <li><span class="est" aria-label="5 estrelas">★★★★★</span><p>"Serviço de excelência e impecável. Aconselho para quem procura trabalho de qualidade"</p><span class="q"><b>Nene</b></span></li>
+      <li><span class="est" aria-label="5 estrelas">★★★★★</span><p>"Ótimo serviço prestado! Recomendo muito"</p><span class="q"><b>pier360</b></span></li>
+    </ul>
+  </div>
+  <div class="cta" style="margin-top:20px"><a class="bob" href="#formulario">Quero falar com a Vloom</a></div>
+</div></section>
+
+<section id="perguntas"><div class="wrap">
+  <h2>Perguntas que nos fazem sempre</h2>
+  <details open><summary>E se as reuniões nunca chegarem?</summary><p>A mensalidade fica parada até existirem 10 reuniões em que a pessoa apareceu. Só paga a montagem, uma única vez.</p></details>
+  <details><summary>Quanto custa a mensalidade?</summary><p>A partir de <b>2 mil euros por mês, com o dinheiro dos anúncios já incluído</b>. O valor ajusta-se ao seu caso: na formação, uma lead pode custar menos de um euro. Na cibersegurança pode custar centenas.</p></details>
+  <details><summary>Pago os anúncios à parte?</summary><p>Está tudo na mensalidade. Recebe uma só fatura, a nossa.</p></details>
+  <details><summary>E se a pessoa marcar e faltar?</summary><p>Fica fora da conta. Só contam as reuniões que aconteceram mesmo.</p></details>
+  <details><summary>Quanto tempo demora até à primeira reunião?</summary><p>A montagem leva cerca de um mês. As marcações começam a chegar depois de os anúncios irem para o ar.</p></details>
+  <details><summary>Serve para o meu setor?</summary><p>Já trabalhámos com formação, hotelaria, escolas de condução, clínicas, software e serviços para empresas. O que mais conta é faturar acima de 500 mil euros por ano e ter quem atenda as reuniões. Se virmos que o seu caso não encaixa, dizemos-lhe logo na primeira conversa.</p></details>
+  <details><summary>Já tenho agência. Vale a pena falar?</summary><p>Vale, se hoje não souber quantas reuniões ela lhe trouxe. Divida a fatura do mês passado pelo número de reuniões e traga esse valor para a conversa.</p></details>
+  <details><summary>O que acontece depois de preencher o formulário?</summary><p>Escolhe o dia e a hora. Falamos 15 minutos por videochamada, vemos o que já anuncia, quem atende os contactos e quantas reuniões fazem sentido para si.</p></details>
+  <div class="cta"><a class="bob" href="#formulario">Marcar os meus 15 minutos</a></div>
+</div></section>
+</main>
+
+<div class="fim"><div class="wrap duas">
+  <div class="tx">
+    <h2>Comece a contar reuniões em vez de contactos</h2>
+    <p>Em 15 minutos fazemos a conta com os seus números e dizemos-lhe se faz sentido. Se não fizer, também lho dizemos.</p>
+    <ul class="pontos">
+      <li>Paga a <b>montagem uma única vez</b></li>
+      <li>A mensalidade só arranca às <b>10 reuniões realizadas</b></li>
+      <li>Os <b>anúncios já estão incluídos</b> na mensalidade</li>
+    </ul>
+    <div class="cta" style="margin-top:32px"><a class="bob" href="#formulario">Quero as minhas 10 reuniões</a></div>
+    <div class="certs"><img src="/10reunioes/assets/cert/meta-media-buying.png" alt="Certificação Meta Media Buying" loading="lazy"><img src="/10reunioes/assets/cert/google-search.png" alt="Certificação Google Ads Pesquisa" loading="lazy"><span><b>Tiago Severino</b>, fundador da Vloom, certificado pela Meta e pela Google.</span></div>
+  </div>
+  <figure><img class="foto" style="max-height:none;width:330px" src="assets/tiago.webp" alt="Tiago Severino, fundador da Vloom" loading="lazy"></figure>
+</div></div>
+
+<footer><div class="wrap">
+  <img src="/10reunioes/assets/logo-branco.svg" alt="Vloom">
+  <span><a href="tel:+351914310656">(+351) 914 310 656</a> (chamada para rede móvel nacional)</span>
+  <a href="https://vloom.pt/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>
+  <span class="leg">© 2026 Vloom, Agência de Marketing e Publicidade Digital, Lda.</span>
+</div></footer>
+
+<div class="fixo" id="fixo"><a class="bob" href="#formulario">Quero reuniões na agenda</a></div>
+
+<script>
+(function(){
+  var m=[["sheraton1","Sheraton Lisboa"],["allianz1","Allianz"],["sktechers1","Skechers"],["weleda1","Weleda"],["hellmans","Hellmann's"],["bdrfinan","Rede Doutor Finanças"],["ca1","Crédito Agrícola"],["tedbx","TEDx"],["calve","Calvé"],["euro1","Eurofirms"],["seg1","Segurança Máxima"],["try1","Try Moto"],["nortecar","NorteCar"],["cas1","Casa das Peles"],["meusuper","Meu Super"],["exs1","EXS Exercise School"]];
+  document.getElementById('marcas').innerHTML=m.map(function(x){return '<li><img src="/10reunioes/assets/logos/'+x[0]+'.png" alt="'+x[1]+'"></li>';}).join('');
+
+  document.querySelectorAll('.video').forEach(function(c){
+    c.querySelector('.play').addEventListener('click',function(){
+      document.querySelectorAll('.video video').forEach(function(v){v.pause();});
+      var v=document.createElement('video');v.src=c.getAttribute('data-v');v.controls=true;v.playsInline=true;v.autoplay=true;
+      c.innerHTML='';c.appendChild(v);v.play().catch(function(){});
+    });
+  });
+
+  var f=document.getElementById('formulario'),fixo=document.getElementById('fixo');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){fixo.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0);}).observe(f);}
+
+  function ver(c){
+    var v=c.value.trim(),er=document.getElementById('e-'+c.id),msg='';
+    if(!v) msg={nome:'Falta o seu nome.',empresa:'Falta o nome da empresa.',email:'Falta o seu email.',telefone:'Falta o seu telefone.'}[c.id];
+    else if(c.id==='email'&&v.indexOf('@')<0) msg='Falta o @ no email.';
+    else if(c.id==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg='Falta o final do email, por exemplo .pt ou .com.';
+    else if(c.id==='telefone'&&v.replace(/\D/g,'').length<9) msg='O telefone tem menos de 9 algarismos.';
+    er.textContent=msg||er.textContent;c.parentNode.classList.toggle('mau',!!msg);c.setAttribute('aria-invalid',msg?'true':'false');
+    return !msg;
+  }
+  var campos=[f.nome,f.empresa,f.email,f.telefone],btn=f.querySelector('button');
+  campos.forEach(function(c){c.addEventListener('blur',function(){if(c.value)ver(c);});});
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var maus=campos.filter(function(c){return !ver(c);});
+    if(maus.length){maus[0].focus();return;}
+    btn.disabled=true;btn.textContent='A enviar...';
+    var q=new URLSearchParams(location.search);
+    var d={nome:f.nome.value.trim(),empresa:f.empresa.value.trim(),email:f.email.value.trim(),telefone:f.telefone.value.trim(),cx_ref:f.cx_ref.value,page:location.pathname,source:'LP Geração de reuniões'};
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','gbraid','wbraid'].forEach(function(k){if(q.get(k))d[k]=q.get(k);});
+    function segue(){location.href='/10reunioes-marcar/';}
+    var id=window.vloomFb.id();
+    fetch('/api/lead-10reunioes/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().catch(function(){return null;});})
+      .then(function(j){
+        if(j&&j.ok&&j.contactId){
+          try{if(window.fbq)fbq('track','Lead',{content_name:'LP Geração de reuniões'},{eventID:id});}catch(e){}
+          window.vloomFb.capi({eventName:'Lead',eventId:id,email:d.email,phone:d.telefone,firstName:d.nome,contentName:'LP Geração de reuniões'});
+          try{sessionStorage.setItem('vloom10r',JSON.stringify({id:j.contactId,email:d.email}));}catch(e){}
+        }
+        segue();
+      }).catch(segue);
+  });
+})();
+</script>
+</body>
+</html>

@@ -56,7 +56,7 @@ module.exports = async function handler(req, res) {
   const empresa = (b.empresa || b.companyName || '').trim();
   if (!email && !phone) return res.status(400).json({ ok: false, error: 'sem contacto' });
 
-  const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid']
+  const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'gbraid', 'wbraid']
     .filter(k => b[k]).map(k => `${k}=${b[k]}`).join(' · ');
 
   const tags = ['10reunioes-candidatura'];
