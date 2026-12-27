@@ -37,7 +37,6 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .hd nav{margin-left:auto;display:flex;gap:28px}
 .hd nav a{font-size:14.5px;font-weight:500;color:var(--texto);text-decoration:none}
 .hd nav a:hover{color:var(--roxo)}
-.hd .mini{background:var(--laranja);color:#fff;text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.02em;text-transform:uppercase;padding:11px 18px;border:2.5px solid var(--tinta);border-radius:10px;box-shadow:4px 4px 0 var(--tinta);white-space:nowrap}
 .faixa{background:var(--noite);padding:52px 0 54px}
 .faixa .tx{max-width:600px}
 .topo{display:flex;align-items:center;gap:16px;margin-top:28px;color:#d9d6ee;font-size:15px;line-height:1.45}
@@ -56,7 +55,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 @keyframes bobShake{0%,84%,100%{transform:rotate(0)}87%{transform:rotate(-1.1deg) scale(1.02)}90%{transform:rotate(1.3deg) scale(1.03)}93%{transform:rotate(-.8deg) scale(1.018)}96%{transform:rotate(0) scale(1)}}
 @keyframes bobShine{0%,76%{left:-70%}92%,100%{left:130%}}
 @keyframes bobSeta{0%,82%,100%{transform:translateX(0)}88%{transform:translateX(8px)}94%{transform:translateX(0)}}
-.bob:focus-visible,.mini:focus-visible,summary:focus-visible,.play:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.bob:focus-visible,summary:focus-visible,.play:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 .cta{margin-top:44px;display:flex;align-items:center;gap:38px;flex-wrap:wrap}
 .voz{display:flex;gap:16px;align-items:flex-start;flex:1 1 380px;max-width:600px}
 .voz img{width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover}
@@ -143,13 +142,7 @@ figure figcaption{font-size:14px;line-height:1.5;margin-top:12px}
 .deps{display:grid;grid-template-columns:1fr 1fr;gap:44px 40px;margin-top:36px}
 .deps blockquote{font-size:18px;line-height:1.5;color:var(--tinta);font-style:italic;margin:16px 0 8px}
 .deps .q{font-size:15px}
-.google{margin-top:58px}
-.google h3{margin-bottom:24px}
-.revs{columns:3;column-gap:40px}
-.revs li{list-style:none;break-inside:avoid;padding:0 0 28px;display:flex;gap:16px;align-items:flex-start}
-.revs img{width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover}
-.revs p{font-size:15.5px;line-height:1.6;color:var(--tinta)}
-.revs span.q{font-size:14px}
+.nota{font-size:16px;color:var(--texto)}.nota b{color:var(--tinta)}.nota .est{display:block}
 
 details{border-top:1px solid var(--regua)}
 details:last-of-type{border-bottom:1px solid var(--regua)}
@@ -177,18 +170,17 @@ footer .leg{margin-left:auto}
 .fixo{display:none}
 
 @media(max-width:960px){
-  .hd nav{display:none}.hd .mini{margin-left:auto}
+  .hd nav{display:none}
   .abre{grid-template-columns:1fr;gap:34px}.abre .a,.abre .b,.abre form{grid-column:1;grid-row:auto}.abre form{margin-top:0;order:-1}
   .marcas img{width:calc(var(--w)*.8px)}
   .duas,.canal,.fim .duas{grid-template-columns:1fr;gap:34px}
   .etapas{grid-template-columns:1fr 1fr}.quali{grid-template-columns:1fr;gap:36px}.plats{gap:48px 34px}
-  .revs{columns:2}
   .fim .tx{padding-bottom:0}
 }
 @media(max-width:640px){
   body{font-size:16.5px;padding-bottom:84px}
   section{padding:56px 0}.wrap{padding:0 20px}
-  .hd{height:64px}.hd .lg{height:28px}.hd .mini{padding:11px 15px;font-size:13.5px}
+  .hd{height:64px}.hd .lg{height:28px}
   .faixa{padding:30px 0 32px}.topo{margin-top:20px;font-size:14px}.topo img{width:40px;height:40px}
   section:has(.abre){padding-top:24px}
   form{padding:24px 20px 22px}
@@ -196,7 +188,7 @@ footer .leg{margin-left:auto}
   .caso{grid-template-columns:1fr;gap:16px}
   .conta li{grid-template-columns:1fr;gap:4px}
   .etapas{grid-template-columns:1fr;gap:30px}.etapas .g{font-size:76px;margin-bottom:12px}
-  .deps,.plats{grid-template-columns:1fr}.revs{columns:1}.plats .im{height:auto;min-height:0;margin-bottom:20px}.plats .im img{max-height:270px}
+  .deps,.plats{grid-template-columns:1fr}.plats .im{height:auto;min-height:0;margin-bottom:20px}.plats .im img{max-height:270px}
   .quali dl>div{grid-template-columns:1fr;gap:4px}.conta10{padding:26px 22px 12px}
   .cta{gap:28px;margin-top:34px}.cta .bob{width:calc(100% - 7px);padding:24px 10px;font-size:16px;gap:11px;white-space:nowrap}form .bob{font-size:14px;gap:9px;padding:22px 6px;letter-spacing:0;white-space:nowrap}
   .voz{flex-basis:100%}
@@ -229,7 +221,6 @@ window.vloomFb={
 <header><div class="wrap hd">
   <img class="lg" src="/10reunioes/assets/logo.svg" alt="Vloom">
   <nav aria-label="Nesta página"><a href="#lead">O que é uma lead</a><a href="#processo">Como funciona</a><a href="#casos">Casos</a><a href="#testemunhos">Testemunhos</a><a href="#perguntas">Perguntas</a></nav>
-  <a class="mini" href="#formulario">Quero reuniões</a>
 </div></header>
 
 <main>
@@ -269,7 +260,7 @@ window.vloomFb={
       <li><b>Software e serviços para empresas</b></li>
     </ul>
     <p>Trabalhamos com empresas que faturam mais de 500 mil euros por ano e que têm alguém para atender as reuniões.</p>
-    <div class="voz" style="margin-top:32px"><img src="/10reunioes/assets/caras/thierry.jpg" alt="Thierry Henrot"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Trabalhar com a Vloom é diferente de trabalhar com outras agências: funciona maravilhosamente bem."<span class="q"><b>Thierry Henrot</b>, Sheraton Lisboa</span></p></div>
+    <div class="voz" style="margin-top:32px"><img src="assets/caras/bernardo.jpg" alt="Bernardo Caria" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Desde o primeiro mês tivemos logo mais de 100 leads, o que fez com que conseguíssemos fechar dois ou três e recuperar o investimento inicial."<span class="q"><b>Bernardo Caria</b>, CAB, Clínica da Avenida Barcelos</span></p></div>
   </div>
 </div></section>
 
@@ -317,7 +308,7 @@ window.vloomFb={
   <div class="caso"><img src="assets/caso-Display20256.jpg" alt="Anita Santos Rubin" loading="lazy"><div><p class="setor"><b>Anita Santos Rubin</b>, escola de dança</p><p class="res">7 vezes o investimento no primeiro mês</p><p>Entraram mais de 70 alunas novas nas aulas online.</p></div></div>
   <div class="caso"><img src="assets/caso-Display202510.jpg" alt="Ecobeauty" loading="lazy"><div><p class="setor"><b>Ecobeauty</b>, formação para cabeleireiros</p><p class="res">588 leads em cinco meses</p><p>A 6,05 € cada uma, em cidades como Porto, Lisboa e Leiria.</p></div></div>
   <div class="cta"><a class="bob" href="#formulario">Quero ser o próximo caso<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <div class="voz"><img src="assets/caras/farinha.jpg" alt="José Pedro Farinha" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Uma agência focada nos resultados, uma equipa proactiva e dinâmica."<span class="q"><b>José Pedro Farinha</b>, BTOCNET</span></p></div></div>
+  </div>
 </div></section>
 
 <section id="lead" class="alt"><div class="wrap">
@@ -334,7 +325,7 @@ window.vloomFb={
     <li><span class="g">4</span><h3>Reunião realizada</h3><p><b>Apareceu e falou consigo.</b> Só esta entra na conta das 10.</p></li>
   </ol>
   <div class="cta"><a class="bob" href="#formulario">Quero reuniões a sério<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <div class="voz"><img src="assets/caras/bernardo.jpg" alt="Bernardo Caria" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Saber que um paciente veio deste serviço, que foi contactado, marcou e avançou para tratamento, permite-nos perceber o retorno do investimento."<span class="q"><b>Bernardo Caria</b>, CAB, Clínica da Avenida Barcelos</span></p></div></div>
+    <div class="voz"><img src="assets/caras/farinha.jpg" alt="José Pedro Farinha" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Uma agência focada nos resultados, uma equipa proactiva e dinâmica."<span class="q"><b>José Pedro Farinha</b>, BTOCNET</span></p></div></div>
 </div></section>
 
 <section id="qualificar"><div class="wrap">
@@ -358,7 +349,7 @@ window.vloomFb={
   </div>
   <p class="texto" style="margin-top:34px">Consigo fazemos o mesmo. Só trabalhamos com empresas que faturam mais de 500 mil euros por ano e que têm quem atenda as reuniões, por isso perguntamos-lhe isso logo na primeira conversa.</p>
   <div class="cta"><a class="bob" href="#formulario">Quero as pessoas certas<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <div class="voz"><img src="assets/caras/manuel.jpg" alt="Manuel Alves" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Serviço de Marketing Digital 5 estrelas, com entrega de objetivos realistas e superados constantemente."<span class="q"><b>Manuel Alves</b>, Morebiz, avaliação no Google</span></p></div></div>
+  </div>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -388,7 +379,7 @@ window.vloomFb={
     <div><div class="im"><img class="largo" src="assets/chatgpt-anuncio.webp" width="748" height="250" alt="Anúncio da Vloom no ChatGPT" loading="lazy"></div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>ChatGPT</h3><p><b>Quem está a pedir conselhos.</b> Cada vez mais gente pergunta ao ChatGPT antes de comprar. Já é possível aparecer lá com um anúncio.</p><p>Começámos por nós: este anúncio da Vloom esteve no ar em novembro de 2026.</p></div>
   </div>
   <div class="cta"><a class="bob" href="#formulario">Quero a agenda cheia<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <div class="voz"><img src="assets/caras/susana.jpg" alt="Susana Ferreira" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Profissionais com elevados conhecimentos na área e sempre disponíveis para nos ajudar a crescer no mercado da formação."<span class="q"><b>Susana Ferreira</b>, avaliação no Google</span></p></div></div>
+  </div>
 </div></section>
 
 <section id="processo" class="alt"><div class="wrap">
@@ -399,7 +390,7 @@ window.vloomFb={
   <div class="canal so"><div><h3>3. As mensagens a quem ainda não marcou</h3><p>A maior parte das pessoas não marca à primeira. Nos dias seguintes recebem emails, SMS e WhatsApp que respondem às dúvidas. Quem já marcou recebe lembretes, para não se esquecer de aparecer.</p><p>Sai tudo sozinho, sem trabalho para a sua equipa. Na Segurança Máxima, <b>metade das pessoas abre estes emails</b>.</p></div></div>
   <div class="canal"><div><h3>4. A sua equipa, com o guião na mão</h3><p>É ao telefone que muitas vendas se perdem. Ouvimos como a sua equipa trabalha hoje e entregamos os guiões da primeira chamada e da reunião, com resposta às objeções mais comuns.</p><p>No fim, <b>a pessoa certa senta-se consigo</b>. É essa reunião que conta.</p></div><div class="guias"><img src="/10reunioes/assets/produto/capa-reuniao.jpg" alt="Guia: como conduzir a primeira reunião" loading="lazy"><img src="/10reunioes/assets/produto/capa-objecoes.jpg" alt="Guia: como responder a um não" loading="lazy"><img src="/10reunioes/assets/produto/capa-nutricao.jpg" alt="Guia: como aproveitar os leads" loading="lazy"></div></div>
   <div class="cta" style="margin-top:16px"><a class="bob" href="#formulario">Quero este sistema<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <div class="voz"><img src="assets/caras/bernardo.jpg" alt="Bernardo Caria" width="240" height="240" loading="lazy"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Desde o primeiro mês tivemos logo mais de 100 leads, o que fez com que conseguíssemos fechar dois ou três e recuperar o investimento inicial."<span class="q"><b>Bernardo Caria</b>, CAB, Clínica da Avenida Barcelos</span></p></div></div>
+  </div>
 </div></section>
 
 <section id="testemunhos"><div class="wrap">
@@ -410,15 +401,7 @@ window.vloomFb={
     <div><div class="video" data-v="assets/ines.mp4"><img src="/10reunioes/assets/caras/ines-poster.jpg" alt="Inês Gonçalves" loading="lazy"><button class="play" type="button" aria-label="Ver o testemunho de Inês Gonçalves"></button></div><blockquote>"Acho que o resultado tem sido muito positivo, não trocaríamos de agência."</blockquote><p class="q"><b>Inês Gonçalves</b>, Casa das Peles e Try Moto</p></div>
     <div><div class="video" data-v="assets/anita.mp4"><img src="assets/caras/anita-capa.jpg" alt="Anita Santos Rubin" loading="lazy"><button class="play" type="button" aria-label="Ver o testemunho de Anita Santos Rubin"></button></div><blockquote>"Hoje a minha principal fonte de renda são as aulas online, graças ao marketing digital da Vloom."</blockquote><p class="q"><b>Anita Santos Rubin</b>, escola de dança</p></div>
   </div>
-  <div class="google">
-    <h3>29 avaliações no Google, com classificação "Excelente"</h3>
-    <ul class="revs">
-      <li><img src="assets/caras/sofia.jpg" alt="Sofia Serpa" width="240" height="240" loading="lazy"><div><span class="est" aria-label="5 estrelas">★★★★★</span><p>"Trabalhar com a Vloom é como trabalhar com membros da nossa própria equipa: vestem a camisola da nossa empresa."</p><span class="q"><b>Sofia Serpa</b>, Sheraton</span></div></li>
-      <li><img src="assets/caras/diniz.jpg" alt="João Diniz" width="240" height="240" loading="lazy"><div><span class="est" aria-label="5 estrelas">★★★★★</span><p>"Atenciosos, rápidos e muito profissionais. Moldam muito bem a informação em torno da área do cliente."</p><span class="q"><b>João Diniz</b>, Morebiz</span></div></li>
-      <li><img src="/10reunioes/assets/caras/joao.jpg" alt="João Matos" width="240" height="240" loading="lazy"><div><span class="est" aria-label="5 estrelas">★★★★★</span><p>"A opção certa para a minha empresa."</p><span class="q"><b>João Matos</b>, Formação Ativa</span></div></li>
-    </ul>
-  </div>
-  <div class="cta" style="margin-top:20px"><a class="bob" href="#formulario">Quero falar com a Vloom<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="cta" style="margin-top:20px"><a class="bob" href="#formulario">Quero falar com a Vloom<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="nota"><span class="est" aria-hidden="true">★★★★★</span><b>29 avaliações no Google</b>, classificação "Excelente"</p></div>
 </div></section>
 
 <section id="perguntas" class="alt"><div class="wrap">
