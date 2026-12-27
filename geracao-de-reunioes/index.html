@@ -28,7 +28,7 @@ p+p{margin-top:16px}
 b,strong{color:var(--tinta);font-weight:700}
 .texto{max-width:760px}
 ul.pontos{list-style:none;margin:18px 0}
-ul.pontos li{position:relative;padding-left:24px;margin-bottom:9px}
+ul.pontos li{position:relative;padding-left:24px;margin-bottom:17px}
 ul.pontos li::before{content:"";position:absolute;left:3px;top:.68em;width:8px;height:8px;background:var(--roxo);border-radius:2px}
 
 header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--regua)}
@@ -77,10 +77,12 @@ form .bob{width:100%;padding:21px 16px;font-size:18px;margin-top:6px}
 .rgpd{font-size:12.5px;line-height:1.5;margin-top:16px;text-align:center}
 .rgpd a{color:inherit}
 
-.marcas{padding:40px 0 46px;border-top:1px solid var(--regua);border-bottom:1px solid var(--regua)}
-.marcas p{font-weight:700;color:var(--tinta);margin-bottom:24px}
-.marcas ul{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);gap:28px 34px;align-items:center}
-.marcas img{height:44px;width:100%;object-fit:contain;opacity:.78}
+.marcas{border-top:1px solid var(--regua)}
+.marcas ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:136px;gap:0 20px;margin-top:14px}
+.marcas li{display:flex;align-items:center;justify-content:center}
+.marcas img{width:calc(var(--w)*1px);height:auto}
+.marcas .cta{margin-top:30px;justify-content:center}
+.marcas h2{text-align:center}
 
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 figure figcaption{font-size:14px;line-height:1.5;margin-top:12px}
@@ -156,7 +158,7 @@ footer .leg{margin-left:auto}
 @media(max-width:960px){
   .hd nav{display:none}.hd .mini{margin-left:auto}
   .abre{grid-template-columns:1fr;gap:34px}.abre .a,.abre .b,.abre form{grid-column:1;grid-row:auto}.abre form{margin-top:0;order:-1}
-  .marcas ul{grid-template-columns:repeat(4,1fr)}
+  .marcas img{width:calc(var(--w)*.8px)}
   .duas,.canal,.fim .duas{grid-template-columns:1fr;gap:34px}
   .etapas{grid-template-columns:1fr 1fr}
   .revs{columns:2}
@@ -169,7 +171,7 @@ footer .leg{margin-left:auto}
   .faixa{padding:30px 0 32px}.topo{margin-top:20px;font-size:14px}.topo img{width:40px;height:40px}
   section:has(.abre){padding-top:24px}
   form{padding:24px 20px 22px}
-  .marcas img{height:34px}.marcas ul{gap:24px 20px}
+  .marcas ul{grid-template-columns:1fr 1fr;grid-auto-rows:100px;gap:0 14px}.marcas img{width:calc(var(--w)*.72px)}
   .caso{grid-template-columns:1fr;gap:16px}
   .conta li{grid-template-columns:1fr;gap:4px}
   .etapas{grid-template-columns:1fr;gap:30px}.etapas .g{font-size:76px;margin-bottom:12px}
@@ -249,10 +251,28 @@ window.vloomFb={
   </div>
 </div></section>
 
-<div class="marcas"><div class="wrap">
-  <p>Marcas que já trabalharam connosco</p>
-  <ul id="marcas"></ul>
-</div></div>
+<section class="marcas"><div class="wrap">
+  <h2>Já conhecem o nosso trabalho</h2>
+  <ul>
+    <li><img src="assets/marcas/sheraton.webp" width="331" height="200" style="--w:165" alt="Sheraton Lisboa Hotel &amp; Spa"></li>
+    <li><img src="assets/marcas/allianz.webp" width="367" height="99" style="--w:183" alt="Allianz"></li>
+    <li><img src="assets/marcas/hellmanns.webp" width="297" height="163" style="--w:148" alt="Hellmann's"></li>
+    <li><img src="assets/marcas/doutor-financas.webp" width="367" height="96" style="--w:183" alt="Doutor Finanças"></li>
+    <li><img src="assets/marcas/weleda.webp" width="366" height="148" style="--w:183" alt="Weleda"></li>
+    <li><img src="assets/marcas/credito-agricola.webp" width="297" height="160" style="--w:148" alt="Crédito Agrícola"></li>
+    <li><img src="assets/marcas/calve.webp" width="256" height="159" style="--w:128" alt="Calvé"></li>
+    <li><img src="assets/marcas/eurofirms.webp" width="448" height="138" style="--w:224" alt="Eurofirms"></li>
+    <li><img src="assets/marcas/nosolo-italia.webp" width="351" height="120" style="--w:175" alt="NoSolo Itália"></li>
+    <li><img src="assets/marcas/nortecar.webp" width="331" height="81" style="--w:165" alt="NorteCar"></li>
+    <li><img src="assets/marcas/try-moto.webp" width="304" height="187" style="--w:152" alt="Try Moto"></li>
+    <li><img src="assets/marcas/btocnet.webp" width="346" height="104" style="--w:173" alt="BTOCNET"></li>
+    <li><img src="assets/marcas/seguranca-maxima.webp" width="270" height="150" style="--w:135" alt="Segurança Máxima"></li>
+    <li><img src="assets/marcas/casa-das-peles.webp" width="372" height="69" style="--w:186" alt="Casa das Peles"></li>
+    <li><img src="assets/marcas/meu-super.webp" width="263" height="159" style="--w:131" alt="Meu Super"></li>
+    <li><img src="assets/marcas/smile-bath.webp" width="181" height="207" style="--w:90" alt="Smile Bath"></li>
+  </ul>
+  <div class="cta"><a class="bob" href="#formulario">Quero juntar a minha empresa</a></div>
+</div></section>
 
 <section id="modelo" class="alt"><div class="wrap">
   <h2>Como funciona o modelo?</h2>
@@ -285,13 +305,13 @@ window.vloomFb={
       <p>Quase todas as agências chamam lead a um nome, um email e um telefone. Depois sobra para a sua equipa ligar, insistir e descobrir quem nem sequer atende.</p>
       <p>Para nós, <b>lead qualificada é uma reunião</b>. Só lhe chamamos isso quando a pessoa:</p>
       <ul class="pontos">
-        <li>tem o problema que a sua empresa resolve</li>
-        <li>respondeu às perguntas que definimos consigo</li>
-        <li>escolheu o dia e a hora</li>
-        <li><b>apareceu</b></li>
+        <li>Tem o problema que a sua empresa resolve</li>
+        <li>Respondeu às perguntas que definimos consigo</li>
+        <li>Escolheu o dia e a hora</li>
+        <li><b>Apareceu</b></li>
       </ul>
     </div>
-    <figure><div class="moldura"><img src="assets/pagina-bwizer-health.jpg" width="1280" height="800" alt="Página de marcação da Bwizer Health, com formulário" loading="lazy"></div><figcaption>Uma página de marcações feita por nós, para a Bwizer Health, no Porto.</figcaption></figure>
+    <figure><div class="moldura"><img src="assets/pagina-seguranca-maxima.jpg" width="1280" height="814" alt="Página do curso TVDE da Segurança Máxima, com formulário e vídeo" loading="lazy"></div><figcaption>Uma página feita por nós para a Segurança Máxima, com vídeo e formulário para o curso TVDE.</figcaption></figure>
   </div>
   <div class="cta"><a class="bob" href="#formulario">Quero reuniões, não contactos</a>
     <div class="voz"><img src="assets/caras/bernardo.jpg" alt="Bernardo Caria" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Saber que um paciente veio deste serviço, que foi contactado, marcou e avançou para tratamento, permite-nos perceber o retorno do investimento."<span class="q"><b>Bernardo Caria</b>, CAB, Clínica da Avenida</span></p></div></div>
@@ -303,10 +323,10 @@ window.vloomFb={
   <div class="duas" style="margin-top:36px">
     <div class="video" data-v="/simulador/chave-na-mao/_wp/bwizer-caso.mp4"><img src="/simulador/chave-na-mao/_wp/bwizer-capa-hugo-zoom.jpg" alt="Caso de estudo da Bwizer" loading="lazy"><button class="play" type="button" aria-label="Ver o caso da Bwizer em vídeo"></button></div>
     <ul class="conta" style="margin-top:0">
-      <li><span class="n">928</span><span>pessoas pediram informações</span></li>
-      <li><span class="n">46%</span><span>marcaram chamada com a equipa</span></li>
-      <li><span class="n">26</span><span>inscreveram-se</span></li>
-      <li><span class="n">34.757 €</span><span>em inscrições, com <b>3.777 € de anúncios</b></span></li>
+      <li><span class="n">928</span><span>Pessoas pediram informações</span></li>
+      <li><span class="n">46%</span><span>Marcaram chamada com a equipa</span></li>
+      <li><span class="n">26</span><span>Inscreveram-se</span></li>
+      <li><span class="n">34.757 €</span><span>Em inscrições, com <b>3.777 € de anúncios</b></span></li>
     </ul>
   </div>
   <p style="margin-top:24px;font-size:15px">São 9 euros em inscrições por cada euro em anúncios. A conta compara com o dinheiro dos anúncios, sem os nossos honorários.</p>
@@ -397,9 +417,6 @@ window.vloomFb={
 
 <script>
 (function(){
-  var m=[["sheraton1","Sheraton Lisboa"],["allianz1","Allianz"],["sktechers1","Skechers"],["weleda1","Weleda"],["hellmans","Hellmann's"],["bdrfinan","Rede Doutor Finanças"],["ca1","Crédito Agrícola"],["tedbx","TEDx"],["calve","Calvé"],["euro1","Eurofirms"],["seg1","Segurança Máxima"],["try1","Try Moto"],["nortecar","NorteCar"],["cas1","Casa das Peles"],["meusuper","Meu Super"],["exs1","EXS Exercise School"]];
-  document.getElementById('marcas').innerHTML=m.map(function(x){return '<li><img src="/10reunioes/assets/logos/'+x[0]+'.png" alt="'+x[1]+'"></li>';}).join('');
-
   document.querySelectorAll('.video').forEach(function(c){
     c.querySelector('.play').addEventListener('click',function(){
       document.querySelectorAll('.video video').forEach(function(v){v.pause();});
