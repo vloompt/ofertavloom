@@ -12,7 +12,7 @@ const loja = require('./_blob.js');
 const GHL = 'https://services.leadconnectorhq.com';
 const LEAD = 'https://oferta.vloom.pt/api/lead-webinar2026/';
 const PAGINA = '/webinar2026/chat/';
-const MODELO = process.env.OPENAI_MODEL || 'gpt-4.1';
+const ia = require('./_ia.js');
 const FUSO = 'Europe/Lisbon';
 const TAG_CHAT = 'lp-chat-ia';
 const TAG_PERGUNTA = 'lp-chat-ia-pergunta';
@@ -199,13 +199,8 @@ async function guardar(a, ctx) {
 
 // ---------- OpenAI ----------
 async function openai(mensagens) {
-  const r = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: MODELO, messages: mensagens, tools: FERRAMENTAS, temperature: 0.2, max_tokens: 400 }),
-  });
-  if (!r.ok) throw new Error(`OpenAI ${r.status} ${(await r.text()).slice(0, 300)}`);
-  return (await r.json()).choices[0].message;
+  // IA gratis (27/12/2026): fila de modelos em _ia.js; a OpenAI paga saiu.
+  return (await ia({ messages: mensagens, tools: FERRAMENTAS, max_tokens: 400 })).message;
 }
 
 // ---------- registo de TODAS as conversas (também as de quem não deixa contacto) ----------
@@ -226,6 +221,7 @@ function limpar(h) {
 const texto = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
 
 module.exports = async function handler(req, res) {
+  ia.comPedido(req);
   const o = req.headers.origin || '';
   if (ORIGENS.test(o)) { res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin'); }
   res.setHeader('Cache-Control', 'no-store');

@@ -26,7 +26,7 @@
       "maxDuration": 300
     },
     "api/chat-webinar.js": {
-      "maxDuration": 30
+      "maxDuration": 60
     },
     "api/pos-reuniao.js": {
       "maxDuration": 60
