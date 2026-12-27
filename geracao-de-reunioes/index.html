@@ -54,8 +54,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .bob:focus-visible,.mini:focus-visible,summary:focus-visible,.play:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 .cta{margin-top:44px;display:flex;align-items:center;gap:38px;flex-wrap:wrap}
 .voz{display:flex;gap:16px;align-items:flex-start;flex:1 1 380px;max-width:600px}
-.voz img,.voz .ini{width:58px;height:58px;border-radius:50%;flex:none;object-fit:cover}
-.voz .ini{background:var(--noite);color:#fff;font-weight:800;font-size:21px;display:grid;place-items:center}
+.voz img{width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover}
 .voz p{font-size:15.5px;line-height:1.55;color:var(--tinta)}
 .voz .q{display:block;font-size:13.5px;color:var(--texto);margin-top:4px}
 .est{color:var(--estrela);letter-spacing:2px;font-size:15px;line-height:1.2;display:block;margin-bottom:3px}
@@ -125,7 +124,8 @@ figure figcaption{font-size:14px;line-height:1.5;margin-top:12px}
 .google{margin-top:58px}
 .google h3{margin-bottom:24px}
 .revs{columns:3;column-gap:40px}
-.revs li{list-style:none;break-inside:avoid;padding:0 0 28px}
+.revs li{list-style:none;break-inside:avoid;padding:0 0 28px;display:flex;gap:16px;align-items:flex-start}
+.revs img{width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover}
 .revs p{font-size:15.5px;line-height:1.6;color:var(--tinta)}
 .revs span.q{font-size:14px}
 
@@ -212,7 +212,7 @@ window.vloomFb={
 <div class="faixa"><div class="wrap">
   <div class="tx"><h1>Geração de reuniões com potenciais clientes</h1>
   <p>Outras agências entregam contactos. A Vloom entrega <b>reuniões realizadas</b> e a mensalidade só arranca quando tiver 10.</p>
-  <div class="topo"><span class="caras"><img src="/10reunioes/assets/caras/thierry.jpg" alt=""><img src="/10reunioes/assets/caras/ines.jpg" alt=""><img src="/10reunioes/assets/caras/joao.jpg" alt=""><img src="/10reunioes/assets/caras/anita.jpg" alt=""></span><span><span class="est" aria-hidden="true">★★★★★</span><b>32 avaliações no Google</b>, classificação "Excelente"</span></div></div>
+  <div class="topo"><span class="caras"><img src="/10reunioes/assets/caras/thierry.jpg" alt=""><img src="/10reunioes/assets/caras/ines.jpg" alt=""><img src="/10reunioes/assets/caras/joao.jpg" alt=""><img src="/10reunioes/assets/caras/anita.jpg" alt=""></span><span><span class="est" aria-hidden="true">★★★★★</span><b>29 avaliações no Google</b>, classificação "Excelente"</span></div></div>
 </div></div>
 
 <section><div class="wrap abre">
@@ -275,7 +275,7 @@ window.vloomFb={
   <div class="caso"><img src="assets/caso-Display20256.jpg" alt="Anita Santos Rubin" loading="lazy"><div><p class="setor"><b>Anita Santos Rubin</b>, escola de dança</p><p class="res">7 vezes o investimento no primeiro mês</p><p>Entraram mais de 70 alunas novas nas aulas online.</p></div></div>
   <div class="caso"><img src="assets/caso-Display202510.jpg" alt="Ecobeauty" loading="lazy"><div><p class="setor"><b>Ecobeauty</b>, formação para cabeleireiros</p><p class="res">588 leads em cinco meses</p><p>A 6,05 € cada uma, em cidades como Porto, Lisboa e Leiria.</p></div></div>
   <div class="cta"><a class="bob" href="#formulario">Quero ser o próximo caso</a>
-    <div class="voz"><span class="ini" aria-hidden="true">J</span><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Uma agência focada nos resultados, uma equipa proactiva e dinâmica."<span class="q"><b>José Pedro Farinha</b>, avaliação no Google</span></p></div></div>
+    <div class="voz"><img src="assets/caras/farinha.jpg" alt="José Pedro Farinha" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Uma agência focada nos resultados, uma equipa proactiva e dinâmica."<span class="q"><b>José Pedro Farinha</b>, BTOCNET</span></p></div></div>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -294,7 +294,7 @@ window.vloomFb={
     <figure><div class="moldura"><img src="assets/pagina-bwizer-health.jpg" width="1280" height="800" alt="Página de marcação da Bwizer Health, com formulário" loading="lazy"></div><figcaption>Uma página de marcações feita por nós, para a Bwizer Health, no Porto.</figcaption></figure>
   </div>
   <div class="cta"><a class="bob" href="#formulario">Quero reuniões, não contactos</a>
-    <div class="voz"><img src="assets/bernardo.jpg" alt="Bernardo Caria"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Saber que um paciente veio deste serviço, que foi contactado, marcou e avançou para tratamento, permite-nos perceber o retorno do investimento."<span class="q"><b>Bernardo Caria</b>, CAB, Clínica da Avenida</span></p></div></div>
+    <div class="voz"><img src="assets/caras/bernardo.jpg" alt="Bernardo Caria" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Saber que um paciente veio deste serviço, que foi contactado, marcou e avançou para tratamento, permite-nos perceber o retorno do investimento."<span class="q"><b>Bernardo Caria</b>, CAB, Clínica da Avenida</span></p></div></div>
 </div></section>
 
 <section><div class="wrap">
@@ -311,7 +311,7 @@ window.vloomFb={
   </div>
   <p style="margin-top:24px;font-size:15px">São 9 euros em inscrições por cada euro em anúncios. A conta compara com o dinheiro dos anúncios, sem os nossos honorários.</p>
   <div class="cta"><a class="bob" href="#formulario">Fazer a conta com os meus números</a>
-    <div class="voz"><span class="ini" aria-hidden="true">H</span><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Profissionais. Sabem do que falam e executam."<span class="q"><b>Hugo Belchior</b>, fundador da Bwizer, avaliação no Google</span></p></div></div>
+    <div class="voz"><img src="assets/caras/hugo.jpg" alt="Hugo Belchior" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Profissionais. Sabem do que falam e executam."<span class="q"><b>Hugo Belchior</b>, fundador da Bwizer, avaliação no Google</span></p></div></div>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -322,7 +322,7 @@ window.vloomFb={
   <div class="canal so"><div><h3>3. Email, SMS e WhatsApp: quem ainda não marcou</h3><p>A maior parte das pessoas não marca à primeira. Durante os dias seguintes recebem mensagens que respondem às dúvidas e lembram a hora da reunião, sem trabalho para a sua equipa.</p><p>Na Segurança Máxima, <b>metade das pessoas abre os emails</b> desta sequência.</p></div></div>
   <div class="canal"><div><h3>4. A sua equipa: quem atende o telefone</h3><p>É aqui que muitas vendas se perdem. Por isso ouvimos como a sua equipa trabalha hoje e entregamos os guiões da primeira chamada e da reunião, com resposta às objeções mais comuns.</p></div><div class="guias"><img src="/10reunioes/assets/produto/capa-reuniao.jpg" alt="Guia: como conduzir a primeira reunião" loading="lazy"><img src="/10reunioes/assets/produto/capa-objecoes.jpg" alt="Guia: como responder a um não" loading="lazy"><img src="/10reunioes/assets/produto/capa-nutricao.jpg" alt="Guia: como aproveitar os leads" loading="lazy"></div></div>
   <div class="cta" style="margin-top:16px"><a class="bob" href="#formulario">Quero encher a minha agenda</a>
-    <div class="voz"><span class="ini" aria-hidden="true">S</span><p><span class="est" aria-label="5 estrelas">★★★★★</span>"A vloom posiciona-se como um verdadeiro parceiro, procurando as melhores soluções e com maior potencial de concretização para cada cliente."<span class="q"><b>Sérgio Simões</b>, avaliação no Google</span></p></div></div>
+    <div class="voz"><img src="assets/caras/susana.jpg" alt="Susana Ferreira" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Profissionais com elevados conhecimentos na área e sempre disponíveis para nos ajudar a crescer no mercado da formação."<span class="q"><b>Susana Ferreira</b>, avaliação no Google</span></p></div></div>
 </div></section>
 
 <section><div class="wrap">
@@ -335,7 +335,7 @@ window.vloomFb={
     <li><span class="g">4</span><h3>Reunião realizada</h3><p><b>Apareceu e falou consigo.</b> Esta é a que conta.</p></li>
   </ol>
   <div class="cta"><a class="bob" href="#formulario">Quero começar já</a>
-    <div class="voz"><span class="ini" aria-hidden="true">F</span><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Muito satisfeito, rapido em respostas."<span class="q"><b>Frederic Peijnenburg</b>, avaliação no Google</span></p></div></div>
+    <div class="voz"><img src="assets/caras/manuel.jpg" alt="Manuel Alves" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Serviço de Marketing Digital 5 estrelas, com entrega de objetivos realistas e superados constantemente."<span class="q"><b>Manuel Alves</b>, Morebiz, avaliação no Google</span></p></div></div>
 </div></section>
 
 <section id="testemunhos" class="alt"><div class="wrap">
@@ -344,14 +344,14 @@ window.vloomFb={
     <div><div class="video" data-v="assets/joao.mp4"><img src="/10reunioes/assets/caras/joao-poster.jpg" alt="João Matos" loading="lazy"><button class="play" type="button" aria-label="Ver o testemunho de João Matos"></button></div><blockquote>"Com a Vloom posso dizer que aumentei as vendas que tinha em pelo menos 200 a 300%."</blockquote><p class="q"><b>João Matos</b>, fundador da Formação Ativa</p></div>
     <div><div class="video" data-v="assets/thierry.mp4"><img src="/10reunioes/assets/caras/thierry-poster.jpg" alt="Thierry Henrot" loading="lazy"><button class="play" type="button" aria-label="Ver o testemunho de Thierry Henrot"></button></div><blockquote>"Trocamos emails e chamadas a qualquer hora do dia sobre o que está a acontecer no hotel."</blockquote><p class="q"><b>Thierry Henrot</b>, Sheraton Lisboa</p></div>
     <div><div class="video" data-v="assets/ines.mp4"><img src="/10reunioes/assets/caras/ines-poster.jpg" alt="Inês Gonçalves" loading="lazy"><button class="play" type="button" aria-label="Ver o testemunho de Inês Gonçalves"></button></div><blockquote>"Acho que o resultado tem sido muito positivo, não trocaríamos de agência."</blockquote><p class="q"><b>Inês Gonçalves</b>, Casa das Peles e Try Moto</p></div>
-    <div><div class="video" data-v="assets/anita.mp4"><img src="/10reunioes/assets/caras/anita-poster.jpg" alt="Anita Santos Rubin" loading="lazy"><button class="play" type="button" aria-label="Ver o testemunho de Anita Santos Rubin"></button></div><blockquote>"Hoje a minha principal fonte de renda são as aulas online, graças ao marketing digital da Vloom."</blockquote><p class="q"><b>Anita Santos Rubin</b>, escola de dança</p></div>
+    <div><div class="video" data-v="assets/anita.mp4"><img src="assets/caras/anita-capa.jpg" alt="Anita Santos Rubin" loading="lazy"><button class="play" type="button" aria-label="Ver o testemunho de Anita Santos Rubin"></button></div><blockquote>"Hoje a minha principal fonte de renda são as aulas online, graças ao marketing digital da Vloom."</blockquote><p class="q"><b>Anita Santos Rubin</b>, escola de dança</p></div>
   </div>
   <div class="google">
-    <h3>32 avaliações no Google, com classificação "Excelente"</h3>
+    <h3>29 avaliações no Google, com classificação "Excelente"</h3>
     <ul class="revs">
-      <li><span class="est" aria-label="5 estrelas">★★★★★</span><p>"Uma equipa muito competente, que demonstra paixão pelo que faz e um verdadeiro compromisso com os resultados."</p><span class="q"><b>Ruben Guerra</b></span></li>
-      <li><span class="est" aria-label="5 estrelas">★★★★★</span><p>"Serviço de excelência e impecável. Aconselho para quem procura trabalho de qualidade"</p><span class="q"><b>Nene</b></span></li>
-      <li><span class="est" aria-label="5 estrelas">★★★★★</span><p>"Ótimo serviço prestado! Recomendo muito"</p><span class="q"><b>pier360</b></span></li>
+      <li><img src="assets/caras/sofia.jpg" alt="Sofia Serpa" width="240" height="240" loading="lazy"><div><span class="est" aria-label="5 estrelas">★★★★★</span><p>"Trabalhar com a Vloom é como trabalhar com membros da nossa própria equipa: vestem a camisola da nossa empresa."</p><span class="q"><b>Sofia Serpa</b>, Sheraton</span></div></li>
+      <li><img src="assets/caras/diniz.jpg" alt="João Diniz" width="240" height="240" loading="lazy"><div><span class="est" aria-label="5 estrelas">★★★★★</span><p>"Atenciosos, rápidos e muito profissionais. Moldam muito bem a informação em torno da área do cliente."</p><span class="q"><b>João Diniz</b>, Morebiz</span></div></li>
+      <li><img src="/10reunioes/assets/caras/joao.jpg" alt="João Matos" width="240" height="240" loading="lazy"><div><span class="est" aria-label="5 estrelas">★★★★★</span><p>"A opção certa para a minha empresa."</p><span class="q"><b>João Matos</b>, Formação Ativa</span></div></li>
     </ul>
   </div>
   <div class="cta" style="margin-top:20px"><a class="bob" href="#formulario">Quero falar com a Vloom</a></div>
