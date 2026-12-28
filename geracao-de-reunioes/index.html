@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Geração de reuniões para empresas · Vloom</title>
-<meta name="description" content="Marcamos reuniões com potenciais clientes na sua agenda. Paga a montagem uma vez e a mensalidade só arranca com 10 reuniões realizadas.">
+<meta name="description" content="Marcamos reuniões com potenciais clientes na sua agenda. Paga a montagem uma vez e a mensalidade só arranca com 10 reuniões.">
 <style>
 @font-face{font-family:Gotham;src:url(/10reunioes/assets/fonts/gotham-book.woff2)format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Gotham;src:url(/10reunioes/assets/fonts/gotham-medium.woff2)format("woff2");font-weight:500;font-display:swap}
@@ -82,11 +82,11 @@ form .bob{width:calc(100% - 4px);padding:22px 12px;font-size:17px;gap:12px;margi
 .rgpd a{color:inherit}
 
 .marcas{border-top:1px solid var(--regua)}
-.marcas ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:136px;gap:0 20px;margin-top:14px}
+.marcas ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:92px;gap:0 20px;margin:10px auto 0;max-width:860px}
 .marcas li{display:flex;align-items:center;justify-content:center}
-.marcas img{width:calc(var(--w)*1px);height:auto}
+.marcas img{width:calc(var(--w)*1px);height:auto;opacity:.72}
 .marcas .cta{margin-top:30px;justify-content:center}
-.marcas h2{text-align:center}
+.marcas h2{text-align:center;font-size:clamp(21px,2.1vw,26px)}
 
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 figure figcaption{font-size:14px;line-height:1.5;margin-top:12px}
@@ -120,9 +120,18 @@ figure figcaption{font-size:14px;line-height:1.5;margin-top:12px}
 .guias img:nth-child(2){left:17%;top:23%;z-index:2}
 .guias img:nth-child(3){right:0;top:0}
 
-.etapas{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:38px}
-.etapas .g{display:block;font-size:92px;font-weight:800;line-height:.9;letter-spacing:-.06em;color:var(--roxo);margin-bottom:18px}
+.etapas{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px}
+.etapas li{position:relative;padding-right:30px}
+.etapas li:not(:last-child)::before{content:"";position:absolute;left:0;right:0;top:20px;height:2px;background:#cfc4de}
+.etapas .g{position:relative;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:2px solid var(--roxo);border-radius:50%;background:var(--claro);color:var(--roxo);font-size:17px;font-weight:800;line-height:1;margin-bottom:20px}
+.etapas li:last-child .g{background:var(--roxo);color:#fff}
+.etapas h3{font-size:20px;margin-bottom:6px}
 .etapas p{font-size:16px;line-height:1.6}
+
+.subt{font-size:18px;font-weight:700;line-height:1.4;color:var(--roxo);margin-bottom:12px}
+.canal h3{font-size:clamp(23px,2.4vw,30px);margin-bottom:4px}
+.canal .subt+p{margin-top:0}
+.conta10 .comb{margin:0 0 26px;color:var(--tinta);font-weight:500;line-height:1.55}
 
 .agenda{mix-blend-mode:multiply}
 .quali{display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:start;margin-top:38px}
@@ -172,10 +181,15 @@ footer .leg{margin-left:auto}
 @media(max-width:960px){
   .hd nav{display:none}
   .abre{grid-template-columns:1fr;gap:34px}.abre .a,.abre .b,.abre form{grid-column:1;grid-row:auto}.abre form{margin-top:0;order:-1}
-  .marcas img{width:calc(var(--w)*.8px)}
   .duas,.canal,.fim .duas{grid-template-columns:1fr;gap:34px}
-  .etapas{grid-template-columns:1fr 1fr}.quali{grid-template-columns:1fr;gap:36px}.plats{gap:48px 34px}
+  .quali{grid-template-columns:1fr;gap:36px}.plats{gap:48px 34px}
   .fim .tx{padding-bottom:0}
+}
+@media(max-width:760px){
+  .etapas{grid-template-columns:1fr;margin-top:34px}
+  .etapas li{display:flex;gap:18px;padding:0 0 30px}.etapas li:last-child{padding-bottom:0}
+  .etapas li:not(:last-child)::before{left:20px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .etapas .g{flex:none;margin:0}.etapas li>div{padding-top:7px}
 }
 @media(max-width:640px){
   body{font-size:16.5px;padding-bottom:84px}
@@ -184,10 +198,9 @@ footer .leg{margin-left:auto}
   .faixa{padding:30px 0 32px}.topo{margin-top:20px;font-size:14px}.topo img{width:40px;height:40px}
   section:has(.abre){padding-top:24px}
   form{padding:24px 20px 22px}
-  .marcas ul{grid-template-columns:1fr 1fr;grid-auto-rows:100px;gap:0 14px}.marcas img{width:calc(var(--w)*.72px)}
+  .marcas ul{grid-auto-rows:66px;gap:0 14px;margin-top:4px}.marcas img{width:calc(var(--w)*.64px)}
   .caso{grid-template-columns:1fr;gap:16px}
   .conta li{grid-template-columns:1fr;gap:4px}
-  .etapas{grid-template-columns:1fr;gap:30px}.etapas .g{font-size:76px;margin-bottom:12px}
   .deps,.plats{grid-template-columns:1fr}.plats .im{height:auto;min-height:0;margin-bottom:20px}.plats .im img{max-height:270px}
   .quali dl>div{grid-template-columns:1fr;gap:4px}.conta10{padding:26px 22px 12px}
   .cta{gap:28px;margin-top:34px}.cta .bob{width:calc(100% - 7px);padding:24px 10px;font-size:16px;gap:11px;white-space:nowrap}form .bob{font-size:14px;gap:9px;padding:22px 6px;letter-spacing:0;white-space:nowrap}
@@ -255,7 +268,6 @@ window.vloomFb={
       <li><b>Saúde:</b> Clínica da Avenida Barcelos (CAB) e Hospital Veterinário de Lisboa</li>
       <li><b>Hotelaria:</b> Sheraton Lisboa Hotel &amp; Spa</li>
       <li><b>Comércio e moda:</b> Try Moto e Casa das Peles</li>
-      <li><b>Cosmética profissional:</b> Ecobeauty</li>
       <li><b>Software e serviços para empresas</b></li>
     </ul>
     <p>Trabalhamos com empresas que faturam mais de 500 mil euros por ano e que têm alguém para atender as reuniões.</p>
@@ -266,22 +278,22 @@ window.vloomFb={
 <section class="marcas"><div class="wrap">
   <h2>Já conhecem o nosso trabalho</h2>
   <ul>
-    <li><img src="assets/marcas/sheraton.webp" width="331" height="200" style="--w:165" alt="Sheraton Lisboa Hotel &amp; Spa"></li>
-    <li><img src="assets/marcas/allianz.webp" width="367" height="99" style="--w:183" alt="Allianz"></li>
-    <li><img src="assets/marcas/hellmanns.webp" width="297" height="163" style="--w:148" alt="Hellmann's"></li>
-    <li><img src="assets/marcas/doutor-financas.webp" width="367" height="96" style="--w:183" alt="Doutor Finanças"></li>
-    <li><img src="assets/marcas/weleda.webp" width="366" height="148" style="--w:183" alt="Weleda"></li>
-    <li><img src="assets/marcas/credito-agricola.webp" width="297" height="160" style="--w:148" alt="Crédito Agrícola"></li>
-    <li><img src="assets/marcas/calve.webp" width="256" height="159" style="--w:128" alt="Calvé"></li>
-    <li><img src="assets/marcas/eurofirms.webp" width="448" height="138" style="--w:224" alt="Eurofirms"></li>
-    <li><img src="assets/marcas/nosolo-italia.webp" width="351" height="120" style="--w:175" alt="NoSolo Itália"></li>
-    <li><img src="assets/marcas/nortecar.webp" width="331" height="81" style="--w:165" alt="NorteCar"></li>
-    <li><img src="assets/marcas/try-moto.webp" width="304" height="187" style="--w:152" alt="Try Moto"></li>
-    <li><img src="assets/marcas/btocnet.webp" width="346" height="104" style="--w:173" alt="BTOCNET"></li>
-    <li><img src="assets/marcas/seguranca-maxima.webp" width="270" height="150" style="--w:135" alt="Segurança Máxima"></li>
-    <li><img src="assets/marcas/casa-das-peles.webp" width="372" height="69" style="--w:186" alt="Casa das Peles"></li>
-    <li><img src="assets/marcas/meu-super.webp" width="263" height="159" style="--w:131" alt="Meu Super"></li>
-    <li><img src="assets/marcas/smile-bath.webp" width="181" height="207" style="--w:90" alt="Smile Bath"></li>
+    <li><img src="assets/marcas/sheraton.webp" width="331" height="200" style="--w:90" alt="Sheraton Lisboa Hotel &amp; Spa"></li>
+    <li><img src="assets/marcas/allianz.webp" width="367" height="99" style="--w:118" alt="Allianz"></li>
+    <li><img src="assets/marcas/hellmanns.webp" width="297" height="163" style="--w:82" alt="Hellmann's"></li>
+    <li><img src="assets/marcas/doutor-financas.webp" width="367" height="96" style="--w:116" alt="Doutor Finanças"></li>
+    <li><img src="assets/marcas/weleda.webp" width="366" height="148" style="--w:99" alt="Weleda"></li>
+    <li><img src="assets/marcas/credito-agricola.webp" width="297" height="160" style="--w:85" alt="Crédito Agrícola"></li>
+    <li><img src="assets/marcas/calve.webp" width="256" height="159" style="--w:81" alt="Calvé"></li>
+    <li><img src="assets/marcas/eurofirms.webp" width="448" height="138" style="--w:119" alt="Eurofirms"></li>
+    <li><img src="assets/marcas/nosolo-italia.webp" width="351" height="120" style="--w:103" alt="NoSolo Itália"></li>
+    <li><img src="assets/marcas/nortecar.webp" width="331" height="81" style="--w:116" alt="NorteCar"></li>
+    <li><img src="assets/marcas/try-moto.webp" width="304" height="187" style="--w:84" alt="Try Moto"></li>
+    <li><img src="assets/marcas/btocnet.webp" width="346" height="104" style="--w:104" alt="BTOCNET"></li>
+    <li><img src="assets/marcas/seguranca-maxima.webp" width="270" height="150" style="--w:81" alt="Segurança Máxima"></li>
+    <li><img src="assets/marcas/casa-das-peles.webp" width="372" height="69" style="--w:119" alt="Casa das Peles"></li>
+    <li><img src="assets/marcas/meu-super.webp" width="263" height="159" style="--w:71" alt="Meu Super"></li>
+    <li><img src="assets/marcas/smile-bath.webp" width="181" height="207" style="--w:47" alt="Smile Bath"></li>
   </ul>
   <div class="cta"><a class="bob" href="#formulario">Quero entrar nesta lista<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
@@ -290,22 +302,22 @@ window.vloomFb={
   <h2>Como funciona o modelo?</h2>
   <div class="texto">
     <p>Montamos a máquina toda: os anúncios, os vídeos, a página, o programa onde ficam os contactos, as mensagens de seguimento e os guiões para a sua equipa. <b>O dinheiro dos anúncios já está incluído na mensalidade.</b></p>
-    <p>Paga a montagem uma única vez. Depois disso, <b>a mensalidade só arranca quando existirem 10 reuniões em que a pessoa apareceu</b>.</p>
-    <p>Quem falta fica fora da conta. No fim mostramos-lhe as dez, com nome e data.</p>
+    <p>Paga a montagem uma única vez. Depois disso, <b>a mensalidade só arranca quando tiver 10 reuniões</b>.</p>
+    <p>Na primeira conversa combinamos se cada reunião conta quando fica marcada ou só depois de acontecer. No fim mostramos-lhe as dez, com nome e data.</p>
   </div>
   <div class="cta"><a class="bob" href="#formulario">Quero as 10 reuniões<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <div class="voz"><img src="/10reunioes/assets/caras/nuno.jpg" alt="Nuno Diniz"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Temos colaborado com a Vloom ao longo dos últimos três anos e só podemos destacar o sucesso desta parceria."<span class="q"><b>Nuno Diniz</b>, Morebiz</span></p></div></div>
+    <div class="voz"><img src="assets/caras/nuno.jpg" alt="Nuno Diniz" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Temos colaborado com a Vloom ao longo dos últimos três anos e só podemos destacar o sucesso desta parceria."<span class="q"><b>Nuno Diniz</b>, Morebiz</span></p></div></div>
 </div></section>
 
 <section id="casos"><div class="wrap">
   <h2>O que já fizemos por outras empresas</h2>
   <p class="texto" style="margin-bottom:36px">Clientes com nome, resultados publicados e o período em que aconteceram.</p>
   <div class="caso"><img src="assets/caso-formcaoativa.jpg" alt="Formação Ativa" loading="lazy"><div><p class="setor"><b>Formação Ativa</b>, formação profissional</p><p class="res">Quase 10 mil leads num ano</p><p>As vendas subiram entre 200% e 300%. A escola pediu-nos mais dois sistemas iguais.</p></div></div>
+  <div class="caso"><img src="assets/caso-cab.jpg" width="920" height="520" alt="Clínica da Avenida Barcelos (CAB)" loading="lazy"><div><p class="setor"><b>Clínica da Avenida Barcelos (CAB)</b>, medicina dentária</p><p class="res">5 euros de volta por cada euro investido</p><p>Entraram 1.302 leads para implantes dentários em nove meses. A clínica pediu-nos mais dois sistemas.</p></div></div>
   <div class="caso"><img src="assets/caso-hvl2025.jpg" alt="Hospital Veterinário de Lisboa" loading="lazy"><div><p class="setor"><b>Hospital Veterinário de Lisboa</b>, saúde animal</p><p class="res">Mais de 30 mil chamadas para marcar consulta</p><p>Em cinco anos. Antes disso, a internet não lhes trazia marcações.</p></div></div>
+  <div class="caso"><img src="assets/caso-bwizer.jpg" width="920" height="520" alt="Bwizer" loading="lazy"><div><p class="setor"><b>Bwizer</b>, formação para profissionais de saúde e exercício</p><p class="res">9 euros de volta por cada euro em anúncios</p><p>Num só curso, 3.777 € em anúncios trouxeram 34.757 € em inscrições.</p></div></div>
   <div class="caso"><img src="assets/caso-Display20259.jpg" alt="Segurança Máxima" loading="lazy"><div><p class="setor"><b>Segurança Máxima</b>, formação de condutores</p><p class="res">5 vezes o investimento de volta</p><p>Num só curso entraram 3.277 leads em três meses.</p></div></div>
-  <div class="caso"><img src="assets/caso-Display20252.jpg" alt="Clínica da Avenida Barcelos (CAB)" loading="lazy"><div><p class="setor"><b>Clínica da Avenida Barcelos (CAB)</b>, medicina dentária</p><p class="res">1.302 leads em nove meses</p><p>Para implantes dentários, só em Barcelos e arredores.</p></div></div>
   <div class="caso"><img src="assets/caso-Display20256.jpg" alt="Anita Santos Rubin" loading="lazy"><div><p class="setor"><b>Anita Santos Rubin</b>, escola de dança</p><p class="res">7 vezes o investimento no primeiro mês</p><p>Entraram mais de 70 alunas novas nas aulas online.</p></div></div>
-  <div class="caso"><img src="assets/caso-Display202510.jpg" alt="Ecobeauty" loading="lazy"><div><p class="setor"><b>Ecobeauty</b>, formação para cabeleireiros</p><p class="res">588 leads em cinco meses</p><p>A 6,05 € cada uma, em cidades como Porto, Lisboa e Leiria.</p></div></div>
   <div class="cta"><a class="bob" href="#formulario">Quero ser o próximo caso<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </div></section>
@@ -318,10 +330,10 @@ window.vloomFb={
     <p>Quase todas as agências param aqui e mandam-lhe a lista. Para nós, <b>uma lead qualificada é uma reunião</b>: a pessoa certa, sentada a falar consigo. Até lá, passa por quatro passos.</p>
   </div>
   <ol class="etapas">
-    <li><span class="g">1</span><h3>Contacto</h3><p>Deixou o nome e o telefone. Sabemos que tem interesse e pouco mais.</p></li>
-    <li><span class="g">2</span><h3>Perfil certo</h3><p>Respondeu às perguntas e encaixa no cliente que procura.</p></li>
-    <li><span class="g">3</span><h3>Reunião marcada</h3><p>Escolheu o dia e a hora. Recebe lembretes até lá.</p></li>
-    <li><span class="g">4</span><h3>Reunião realizada</h3><p><b>Apareceu e falou consigo.</b> Só esta entra na conta das 10.</p></li>
+    <li><span class="g">1</span><div><h3>Contacto</h3><p>Deixou o nome e o telefone. Sabemos que tem interesse e pouco mais.</p></div></li>
+    <li><span class="g">2</span><div><h3>Perfil certo</h3><p>Respondeu às perguntas e encaixa no cliente que procura.</p></div></li>
+    <li><span class="g">3</span><div><h3>Reunião marcada</h3><p>Escolheu o dia e a hora. Recebe lembretes até lá.</p></div></li>
+    <li><span class="g">4</span><div><h3>Reunião realizada</h3><p><b>Apareceu e falou consigo.</b> É nesta conversa que se vende.</p></div></li>
   </ol>
   <div class="cta"><a class="bob" href="#formulario">Quero reuniões a sério<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="voz"><img src="assets/caras/farinha.jpg" alt="José Pedro Farinha" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Uma agência focada nos resultados, uma equipa proactiva e dinâmica."<span class="q"><b>José Pedro Farinha</b>, BTOCNET</span></p></div></div>
@@ -340,10 +352,11 @@ window.vloomFb={
       <div><dt>Para quando?</dt><dd>Quer resolver nos próximos tempos e não daqui a um ano.<i>"Quando gostava de ter isto resolvido?"</i></dd></div>
     </dl>
     <div class="conta10">
-      <h3>Conta para as suas 10</h3>
-      <ul class="pontos"><li>Respondeu às perguntas e tem o perfil certo</li><li>Escolheu o dia e a hora</li><li>Apareceu e falou consigo</li></ul>
-      <h3>Fica fora da conta</h3>
-      <ul class="pontos fora"><li>Deixou os dados e nunca marcou</li><li>Marcou e faltou</li><li>Não atende ou deu um número errado</li></ul>
+      <h3>O que conta para as suas 10</h3>
+      <ul class="pontos"><li>Nalguns casos, a reunião marcada na sua agenda</li><li>Noutros, a reunião em que a pessoa apareceu</li></ul>
+      <p class="comb">Combinamos isto consigo na primeira conversa, antes de começar.</p>
+      <h3>O que nunca conta</h3>
+      <ul class="pontos fora"><li>Deixou os dados e nunca marcou</li><li>Não atende ou deu um número errado</li></ul>
     </div>
   </div>
   <p class="texto" style="margin-top:34px">Consigo fazemos o mesmo. Só trabalhamos com empresas que faturam mais de 500 mil euros por ano e que têm quem atenda as reuniões, por isso perguntamos-lhe isso logo na primeira conversa.</p>
@@ -384,10 +397,10 @@ window.vloomFb={
 <section id="processo" class="alt"><div class="wrap">
   <h2>O que acontece depois do clique</h2>
   <p class="texto" style="margin-bottom:36px">O anúncio traz a pessoa até à porta. O que a leva à reunião é o que vem a seguir e essa parte também é montada por nós.</p>
-  <div class="canal so"><div><h3>1. Uma página com um só objetivo</h3><p>A pessoa chega a uma página feita só para aquela oferta. Explica o que ganha, mostra quem já comprou e tem um formulário curto com as perguntas que separam os curiosos de quem quer avançar.</p></div></div>
-  <div class="canal"><div><h3>2. A marcação na sua agenda</h3><p>Quem encaixa escolhe logo o dia e a hora. A reunião aparece no seu calendário.</p><p>Todos os contactos ficam num só programa. A sua equipa vê quem é cada pessoa, em que passo está e o que já lhe foi dito.</p></div><img class="agenda" src="assets/agenda.webp" width="1100" height="619" alt="Calendário com reuniões marcadas" loading="lazy"></div>
-  <div class="canal so"><div><h3>3. As mensagens a quem ainda não marcou</h3><p>A maior parte das pessoas não marca à primeira. Nos dias seguintes recebem emails, SMS e WhatsApp que respondem às dúvidas. Quem já marcou recebe lembretes, para não se esquecer de aparecer.</p><p>Sai tudo sozinho, sem trabalho para a sua equipa. Na Segurança Máxima, <b>metade das pessoas abre estes emails</b>.</p></div></div>
-  <div class="canal"><div><h3>4. A sua equipa, com o guião na mão</h3><p>É ao telefone que muitas vendas se perdem. Ouvimos como a sua equipa trabalha hoje e entregamos os guiões da primeira chamada e da reunião, com resposta às objeções mais comuns.</p><p>No fim, <b>a pessoa certa senta-se consigo</b>. É essa reunião que conta.</p></div><div class="guias"><img src="/10reunioes/assets/produto/capa-reuniao.jpg" alt="Guia: como conduzir a primeira reunião" loading="lazy"><img src="/10reunioes/assets/produto/capa-objecoes.jpg" alt="Guia: como responder a um não" loading="lazy"><img src="/10reunioes/assets/produto/capa-nutricao.jpg" alt="Guia: como aproveitar os leads" loading="lazy"></div></div>
+  <div class="canal so"><div><h3>1. Landing page</h3><p class="subt">Uma página com um só objetivo</p><p>A pessoa chega a uma página feita só para aquela oferta. Explica o que ganha, mostra quem já comprou e tem um formulário curto com as perguntas que separam os curiosos de quem quer avançar.</p></div></div>
+  <div class="canal"><div><h3>2. Marcações e CRM</h3><p class="subt">A marcação na sua agenda</p><p>Quem encaixa escolhe logo o dia e a hora. A reunião aparece no seu calendário.</p><p>Todos os contactos ficam num só programa. A sua equipa vê quem é cada pessoa, em que passo está e o que já lhe foi dito.</p></div><img class="agenda" src="assets/agenda.webp" width="1100" height="619" alt="Calendário com reuniões marcadas" loading="lazy"></div>
+  <div class="canal so"><div><h3>3. Follow-up por email, SMS e WhatsApp</h3><p class="subt">As mensagens a quem ainda não marcou</p><p>A maior parte das pessoas não marca à primeira. Nos dias seguintes recebem emails, SMS e WhatsApp que respondem às dúvidas. Quem já marcou recebe lembretes, para não se esquecer de aparecer.</p><p>Sai tudo sozinho, sem trabalho para a sua equipa. Na Segurança Máxima, <b>metade das pessoas abre estes emails</b>.</p></div></div>
+  <div class="canal"><div><h3>4. Formação comercial</h3><p class="subt">A sua equipa, com o guião na mão</p><p>É ao telefone que muitas vendas se perdem. Ouvimos como a sua equipa trabalha hoje e entregamos os guiões da primeira chamada e da reunião, com resposta às objeções mais comuns.</p><p>No fim, <b>a pessoa certa senta-se consigo</b>. É aí que se vende.</p></div><div class="guias"><img src="/10reunioes/assets/produto/capa-reuniao.jpg" alt="Guia: como conduzir a primeira reunião" loading="lazy"><img src="/10reunioes/assets/produto/capa-objecoes.jpg" alt="Guia: como responder a um não" loading="lazy"><img src="/10reunioes/assets/produto/capa-nutricao.jpg" alt="Guia: como aproveitar os leads" loading="lazy"></div></div>
   <div class="cta" style="margin-top:16px"><a class="bob" href="#formulario">Quero este sistema<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </div></section>
@@ -405,10 +418,10 @@ window.vloomFb={
 
 <section id="perguntas" class="alt"><div class="wrap">
   <h2>Perguntas que nos fazem sempre</h2>
-  <details open><summary>E se as reuniões nunca chegarem?</summary><p>A mensalidade fica parada até existirem 10 reuniões em que a pessoa apareceu. Só paga a montagem, uma única vez.</p></details>
+  <details open><summary>E se as reuniões nunca chegarem?</summary><p>A mensalidade fica parada até ter 10 reuniões. Só paga a montagem, uma única vez.</p></details>
   <details><summary>Quanto custa a mensalidade?</summary><p>A partir de <b>2 mil euros por mês, com o dinheiro dos anúncios já incluído</b>. O valor ajusta-se ao seu caso: na formação, uma lead pode custar menos de um euro. Na cibersegurança pode custar centenas.</p></details>
   <details><summary>Pago os anúncios à parte?</summary><p>Está tudo na mensalidade. Recebe uma só fatura, a nossa.</p></details>
-  <details><summary>E se a pessoa marcar e faltar?</summary><p>Fica fora da conta. Só contam as reuniões que aconteceram mesmo.</p></details>
+  <details><summary>E se a pessoa marcar e faltar?</summary><p>Depende do que combinarmos consigo no início. Há casos em que a reunião conta quando fica marcada e outros em que só conta depois de acontecer. Quem marca recebe lembretes, para não se esquecer de aparecer.</p></details>
   <details><summary>Quanto tempo demora até à primeira reunião?</summary><p>A montagem leva cerca de um mês. As marcações começam a chegar depois de os anúncios irem para o ar.</p></details>
   <details><summary>Serve para o meu setor?</summary><p>Já trabalhámos com formação, hotelaria, clínicas, software e serviços para empresas. O que mais conta é faturar acima de 500 mil euros por ano e ter quem atenda as reuniões. Se virmos que o seu caso não encaixa, dizemos-lhe logo na primeira conversa.</p></details>
   <details><summary>Já tenho agência. Vale a pena falar?</summary><p>Vale, se hoje não souber quantas reuniões ela lhe trouxe. Divida a fatura do mês passado pelo número de reuniões e traga esse valor para a conversa.</p></details>
@@ -423,7 +436,7 @@ window.vloomFb={
     <p>Em 15 minutos mostramos-lhe como funciona e dizemos-lhe se faz sentido para a sua empresa. Se não fizer, também lho dizemos.</p>
     <ul class="pontos">
       <li>Paga a <b>montagem uma única vez</b></li>
-      <li>A mensalidade só arranca às <b>10 reuniões realizadas</b></li>
+      <li>A mensalidade só arranca às <b>10 reuniões</b></li>
       <li>Os <b>anúncios já estão incluídos</b> na mensalidade</li>
     </ul>
     <div class="cta" style="margin-top:32px"><a class="bob" href="#formulario">Quero as 10 reuniões<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
