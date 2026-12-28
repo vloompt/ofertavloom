@@ -131,17 +131,13 @@ figure figcaption{font-size:14px;line-height:1.5;margin-top:12px}
 .subt{font-size:18px;font-weight:700;line-height:1.4;color:var(--roxo);margin-bottom:12px}
 .canal h3{font-size:clamp(23px,2.4vw,30px);margin-bottom:4px}
 .canal .subt+p{margin-top:0}
-.conta10 .comb{margin:0 0 26px;color:var(--tinta);font-weight:500;line-height:1.55}
 
 .agenda{mix-blend-mode:multiply}
-.quali{display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:start;margin-top:38px}
+.quali{margin-top:38px}
 .quali dl>div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--regua)}
 .quali dl>div:last-child{border-bottom:1px solid var(--regua)}
 .quali dt{font-size:20px;font-weight:800;line-height:1.3;color:var(--roxo)}
 .quali dd i{display:block;margin-top:6px;color:var(--tinta)}
-.conta10{background:var(--claro);padding:32px 34px 18px}
-.conta10 ul.pontos li{margin-bottom:11px}
-.pontos.fora li::before{background:none!important;border:2px solid #8b87a3}
 .plats{display:grid;grid-template-columns:1fr 1fr;gap:56px 56px;margin-top:44px}
 .plats .im{height:290px;display:flex;align-items:center;justify-content:center;margin-bottom:24px}
 .plats .im img{max-height:290px;width:auto}
@@ -182,7 +178,7 @@ footer .leg{margin-left:auto}
   .hd nav{display:none}
   .abre{grid-template-columns:1fr;gap:34px}.abre .a,.abre .b,.abre form{grid-column:1;grid-row:auto}.abre form{margin-top:0;order:-1}
   .duas,.canal,.fim .duas{grid-template-columns:1fr;gap:34px}
-  .quali{grid-template-columns:1fr;gap:36px}.plats{gap:48px 34px}
+  .plats{gap:48px 34px}
   .fim .tx{padding-bottom:0}
 }
 @media(max-width:760px){
@@ -202,7 +198,7 @@ footer .leg{margin-left:auto}
   .caso{grid-template-columns:1fr;gap:16px}
   .conta li{grid-template-columns:1fr;gap:4px}
   .deps,.plats{grid-template-columns:1fr}.plats .im{height:auto;min-height:0;margin-bottom:20px}.plats .im img{max-height:270px}
-  .quali dl>div{grid-template-columns:1fr;gap:4px}.conta10{padding:26px 22px 12px}
+  .quali dl>div{grid-template-columns:1fr;gap:4px}
   .cta{gap:28px;margin-top:34px}.cta .bob{width:calc(100% - 7px);padding:24px 10px;font-size:16px;gap:11px;white-space:nowrap}form .bob{font-size:14px;gap:9px;padding:22px 6px;letter-spacing:0;white-space:nowrap}
   .voz{flex-basis:100%}
   footer .leg{margin-left:0}
@@ -351,13 +347,6 @@ window.vloomFb={
       <div><dt>Decide?</dt><dd>É quem diz que sim. Se decide com mais alguém, convém virem os dois.<i>"Decide sozinho ou com outra pessoa?"</i></dd></div>
       <div><dt>Para quando?</dt><dd>Quer resolver nos próximos tempos e não daqui a um ano.<i>"Quando gostava de ter isto resolvido?"</i></dd></div>
     </dl>
-    <div class="conta10">
-      <h3>O que conta para as suas 10</h3>
-      <ul class="pontos"><li>Nalguns casos, a reunião marcada na sua agenda</li><li>Noutros, a reunião em que a pessoa apareceu</li></ul>
-      <p class="comb">Combinamos isto consigo na primeira conversa, antes de começar.</p>
-      <h3>O que nunca conta</h3>
-      <ul class="pontos fora"><li>Deixou os dados e nunca marcou</li><li>Não atende ou deu um número errado</li></ul>
-    </div>
   </div>
   <p class="texto" style="margin-top:34px">Consigo fazemos o mesmo. Só trabalhamos com empresas que faturam mais de 500 mil euros por ano e que têm quem atenda as reuniões, por isso perguntamos-lhe isso logo na primeira conversa.</p>
   <div class="cta"><a class="bob" href="#formulario">Quero as pessoas certas<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
