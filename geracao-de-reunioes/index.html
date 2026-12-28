@@ -38,7 +38,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .hd nav a{font-size:14.5px;font-weight:500;color:var(--texto);text-decoration:none}
 .hd nav a:hover{color:var(--roxo)}
 .faixa{background:var(--noite);padding:52px 0 54px}
-.faixa .tx{max-width:600px}
+.faixa .tx{max-width:900px}
 .topo{display:flex;align-items:center;gap:16px;margin-top:28px;color:#d9d6ee;font-size:15px;line-height:1.45}
 .topo .caras{display:flex;flex:none}
 .topo img{width:46px;height:46px;border-radius:50%;border:2px solid var(--noite);margin-left:-12px;object-fit:cover}
@@ -63,22 +63,24 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .voz .q{display:block;font-size:13.5px;color:var(--texto);margin-top:4px}
 .est{color:var(--estrela);letter-spacing:2px;font-size:15px;line-height:1.2;display:block;margin-bottom:3px}
 
-.abre{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:0 64px;align-items:start}
-.abre .a{grid-column:1}.abre .b{grid-column:1}
-.abre form{grid-column:2;grid-row:1/span 2;margin-top:-330px;position:relative;z-index:2}
-form{background:#fff;border:1px solid var(--regua);border-top:7px solid var(--roxo);border-radius:14px;padding:30px 30px 26px;box-shadow:0 18px 50px rgba(37,33,88,.13)}
-form h2{font-size:26px;margin-bottom:8px}
-form .sub{font-size:15px;line-height:1.55;margin-bottom:18px}
-.fld{margin-bottom:13px}
-.fld label{display:block;font-size:14px;font-weight:700;color:var(--tinta);margin-bottom:5px}
-.fld input{width:100%;height:51px;border:1.5px solid #bdb8d0;border-radius:8px;background:#fff;padding:0 14px;font:500 16px/1 Gotham,Arial,sans-serif;color:var(--tinta)}
-.fld input:focus{outline:0;border-color:var(--roxo);box-shadow:0 0 0 3px rgba(141,72,155,.18)}
+.abre{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;align-items:start}
+form{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;background:#fff;border:1px solid var(--regua);border-top:7px solid var(--roxo);border-radius:14px;padding:52px 52px 44px;box-shadow:0 18px 50px rgba(37,33,88,.13)}
+form h2{font-size:32px;margin-bottom:14px}
+form .sub{font-size:17px;line-height:1.6}
+.campos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:24px 24px;align-items:start}
+.larga{grid-column:1/-1}
+.fld label{display:block;font-size:15.5px;font-weight:700;color:var(--tinta);margin-bottom:7px}
+.fld label span{font-weight:400;color:var(--texto)}
+.fld input,.fld select,.fld textarea{width:100%;height:60px;border:1.5px solid #bdb8d0;border-radius:8px;background:#fff;padding:0 18px;font:500 17px/1.3 Gotham,Arial,sans-serif;color:var(--tinta)}
+.fld select{-webkit-appearance:none;appearance:none;padding-right:44px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none'%3E%3Cpath d='m1.5 1.5 6.5 6.5 6.5-6.5' stroke='%238d489b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center}
+.fld textarea{height:auto;min-height:150px;padding:16px 18px;line-height:1.5;resize:vertical;display:block}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--roxo);box-shadow:0 0 0 3px rgba(141,72,155,.18)}
 .fld .erro{display:none;color:#b3261e;font-size:13.5px;line-height:1.4;margin-top:5px}
-.fld.mau input{border-color:#b3261e}.fld.mau .erro{display:block}
-.fld small{display:block;font-size:13px;line-height:1.4;margin-top:5px}
-form .bob{width:calc(100% - 4px);padding:22px 12px;font-size:17px;gap:12px;margin-top:8px}
+.fld.mau input,.fld.mau select{border-color:#b3261e}.fld.mau .erro{display:block}
+.fld small{display:block;font-size:14px;line-height:1.4;margin-top:5px}
+form .bob{width:calc(100% - 7px);margin-top:4px}
 .bob[disabled]{opacity:.65;cursor:default}
-.rgpd{font-size:12.5px;line-height:1.5;margin-top:16px;text-align:center}
+.rgpd{font-size:13.5px;line-height:1.5;margin-top:22px;text-align:center}
 .rgpd a{color:inherit}
 
 .marcas{border-top:1px solid var(--regua)}
@@ -176,7 +178,8 @@ footer .leg{margin-left:auto}
 
 @media(max-width:960px){
   .hd nav{display:none}
-  .abre{grid-template-columns:1fr;gap:34px}.abre .a,.abre .b,.abre form{grid-column:1;grid-row:auto}.abre form{margin-top:0;order:-1}
+  .abre{grid-template-columns:1fr;gap:26px}
+  form{grid-template-columns:1fr;gap:30px;padding:40px 36px 36px}
   .duas,.canal,.fim .duas{grid-template-columns:1fr;gap:34px}
   .plats{gap:48px 34px}
   .fim .tx{padding-bottom:0}
@@ -192,8 +195,7 @@ footer .leg{margin-left:auto}
   section{padding:56px 0}.wrap{padding:0 20px}
   .hd{height:64px}.hd .lg{height:28px}
   .faixa{padding:30px 0 32px}.topo{margin-top:20px;font-size:14px}.topo img{width:40px;height:40px}
-  section:has(.abre){padding-top:24px}
-  form{padding:24px 20px 22px}
+  form{padding:28px 20px 24px;gap:24px}form h2{font-size:27px}.campos{grid-template-columns:1fr;gap:20px}
   .marcas ul{grid-auto-rows:66px;gap:0 14px;margin-top:4px}.marcas img{width:calc(var(--w)*.64px)}
   .caso{grid-template-columns:1fr;gap:16px}
   .conta li{grid-template-columns:1fr;gap:4px}
@@ -243,22 +245,11 @@ window.vloomFb={
   <div class="a">
     <h2>Quer a agenda cheia de reuniões com quem pode comprar?</h2>
     <p>Na Vloom, uma lead só conta quando se senta à mesa consigo. Por isso, em vez de uma lista de telefones, <b>marcamos reuniões na sua agenda</b> com pessoas que pediram para falar com a sua empresa.</p>
+    <div class="voz" style="margin-top:32px"><img src="/10reunioes/assets/caras/joao.jpg" alt="João Matos" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Com a Vloom posso dizer que aumentei as vendas que tinha em pelo menos 200 a 300%."<span class="q"><b>João Matos</b>, fundador da Formação Ativa</span></p></div>
   </div>
 
-  <form id="formulario" action="/10reunioes-marcar/" method="post" novalidate>
-    <h2>Marque a sua reunião grátis de 15 minutos</h2>
-    <p class="sub">Por videochamada, mostramos-lhe como podemos encher a sua agenda de reuniões com potenciais clientes.</p>
-    <div class="fld"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome"><span class="erro" id="e-nome">Falta o seu nome.</span></div>
-    <div class="fld"><label for="empresa">Empresa</label><input id="empresa" name="empresa" type="text" autocomplete="organization" required aria-describedby="e-empresa"><span class="erro" id="e-empresa">Falta o nome da empresa.</span></div>
-    <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="erro" id="e-email">Falta o seu email.</span><small>Enviamos-lhe o link de acesso à reunião grátis.</small></div>
-    <div class="fld"><label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-telefone"><span class="erro" id="e-telefone">Falta o seu telefone.</span><small>Enviamos-lhe um lembrete da reunião por SMS.</small></div>
-    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><input type="text" name="cx_ref" tabindex="-1" autocomplete="off" value=""></div>
-    <button class="bob" type="submit">Quero reuniões na agenda<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <p class="rgpd">Ao enviar, aceita a nossa <a href="https://vloom.pt/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
-  </form>
-
   <div class="b">
-    <p style="margin-top:26px">Já trouxemos clientes a empresas de <b>setores muito diferentes</b>:</p>
+    <p>Já trouxemos clientes a empresas de <b>setores muito diferentes</b>:</p>
     <ul class="pontos">
       <li><b>Formação profissional:</b> Bwizer, Formação Ativa e Segurança Máxima</li>
       <li><b>Saúde:</b> Clínica da Avenida Barcelos (CAB) e Hospital Veterinário de Lisboa</li>
@@ -266,8 +257,7 @@ window.vloomFb={
       <li><b>Comércio e moda:</b> Try Moto e Casa das Peles</li>
       <li><b>Software e serviços para empresas:</b> MOQI, Proforma e Vloomni</li>
     </ul>
-    <p>Por norma, trabalhamos com empresas que faturam mais de 500 mil euros por ano e que têm alguém para atender as reuniões.</p>
-    <div class="voz" style="margin-top:32px"><img src="/10reunioes/assets/caras/joao.jpg" alt="João Matos" width="240" height="240"><p><span class="est" aria-label="5 estrelas">★★★★★</span>"Com a Vloom posso dizer que aumentei as vendas que tinha em pelo menos 200 a 300%."<span class="q"><b>João Matos</b>, fundador da Formação Ativa</span></p></div>
+    <p style="margin-top:0">Por norma, trabalhamos com empresas que faturam mais de 500 mil euros por ano e que têm alguém para atender as reuniões.</p>
   </div>
 </div></section>
 
@@ -408,7 +398,6 @@ window.vloomFb={
 <section id="perguntas" class="alt"><div class="wrap">
   <h2>Perguntas que nos fazem sempre</h2>
   <details open><summary>E se as reuniões nunca chegarem?</summary><p>A mensalidade fica parada até ter 10 reuniões. Só paga a montagem, uma única vez.</p></details>
-  <details><summary>Quanto custa a mensalidade?</summary><p>A partir de <b>2 mil euros por mês, com o dinheiro dos anúncios já incluído</b>. O valor ajusta-se ao seu caso: na formação, uma lead pode custar menos de um euro. Na cibersegurança pode custar centenas.</p></details>
   <details><summary>Pago os anúncios à parte?</summary><p>Está tudo na mensalidade. Recebe uma só fatura, a nossa.</p></details>
   <details><summary>E se a pessoa marcar e faltar?</summary><p>Depende do que combinarmos consigo no início. Há casos em que a reunião conta quando fica marcada e outros em que só conta depois de acontecer. Quem marca recebe lembretes, para não se esquecer de aparecer.</p></details>
   <details><summary>Quanto tempo demora até à primeira reunião?</summary><p>A montagem leva cerca de um mês. As marcações começam a chegar depois de os anúncios irem para o ar.</p></details>
@@ -428,11 +417,34 @@ window.vloomFb={
       <li>A mensalidade só arranca às <b>10 reuniões</b></li>
       <li>Os <b>anúncios já estão incluídos</b> na mensalidade</li>
     </ul>
-    <div class="cta" style="margin-top:32px"><a class="bob" href="#formulario">Quero as 10 reuniões<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <div class="certs"><img src="/10reunioes/assets/cert/meta-media-buying.png" alt="Certificação Meta Media Buying" loading="lazy"><img src="/10reunioes/assets/cert/google-search.png" alt="Certificação Google Ads Pesquisa" loading="lazy"><span><b>Tiago Severino</b>, fundador da Vloom, certificado pela Meta e pela Google.</span></div>
   </div>
   <figure><img class="foto" style="max-height:none;width:330px" src="assets/tiago.webp" alt="Tiago Severino, fundador da Vloom" loading="lazy"></figure>
 </div></div>
+
+<section id="marcar"><div class="wrap">
+  <form id="formulario" action="/10reunioes-marcar/" method="post" novalidate>
+    <div class="lado">
+      <h2>Marque a sua reunião grátis de 15 minutos</h2>
+      <p class="sub">Por videochamada, mostramos-lhe como podemos encher a sua agenda de reuniões com potenciais clientes.</p>
+    </div>
+    <div class="campos">
+    <div class="fld"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome"><span class="erro" id="e-nome">Falta o seu nome.</span></div>
+    <div class="fld"><label for="empresa">Empresa</label><input id="empresa" name="empresa" type="text" autocomplete="organization" required aria-describedby="e-empresa"><span class="erro" id="e-empresa">Falta o nome da empresa.</span></div>
+    <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="erro" id="e-email">Falta o seu email.</span><small>Enviamos-lhe o link de acesso à reunião grátis.</small></div>
+    <div class="fld"><label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-telefone"><span class="erro" id="e-telefone">Falta o seu telefone.</span><small>Enviamos-lhe um lembrete da reunião por SMS.</small></div>
+    <div class="fld"><label for="website">Site da empresa <span>(opcional)</span></label><input id="website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none"></div>
+    <div class="fld"><label for="vende">A quem vende?</label><select id="vende" name="vende" required aria-describedby="e-vende"><option value="">Escolha uma opção</option><option>A empresas</option><option>A particulares</option><option>A empresas e a particulares</option></select><span class="erro" id="e-vende">Falta dizer a quem vende.</span></div>
+    <div class="fld larga"><label for="investimento">Quanto investe por mês em publicidade?</label><select id="investimento" name="investimento" required aria-describedby="e-investimento"><option value="">Escolha uma opção</option><option>Ainda não invisto</option><option>Até 500 € por mês</option><option>500 € a 2.000 € por mês</option><option>2.000 € a 5.000 € por mês</option><option>5.000 € a 20.000 € por mês</option><option>Mais de 20.000 € por mês</option></select><span class="erro" id="e-investimento">Falta dizer quanto investe.</span></div>
+    <div class="fld larga"><label for="mensagem">O que quer vender mais? <span>(opcional)</span></label><textarea id="mensagem" name="mensagem" rows="5" maxlength="1500"></textarea></div>
+    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><input type="text" name="cx_ref" tabindex="-1" autocomplete="off" value=""></div>
+    <div class="larga">
+    <button class="bob" type="submit">Quero reuniões na agenda<svg width="24" height="17" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h19M14 1.5 20.5 8 14 14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="rgpd">Ao enviar, aceita a nossa <a href="https://vloom.pt/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+    </div>
+    </div>
+  </form>
+</div></section>
 
 <footer><div class="wrap">
   <img src="/10reunioes/assets/logo-branco.svg" alt="Vloom">
@@ -454,26 +466,30 @@ window.vloomFb={
   });
 
   var f=document.getElementById('formulario'),fixo=document.getElementById('fixo');
-  if('IntersectionObserver' in window){new IntersectionObserver(function(e){fixo.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0);}).observe(f);}
+  if('IntersectionObserver' in window){
+    var topo=document.querySelector('.faixa'),vis={topo:true,form:false};
+    var ob=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target===f?'form':'topo']=e.isIntersecting;});fixo.classList.toggle('on',!vis.topo&&!vis.form);});
+    ob.observe(topo);ob.observe(f);
+  }
 
   function ver(c){
     var v=c.value.trim(),er=document.getElementById('e-'+c.id),msg='';
-    if(!v) msg={nome:'Falta o seu nome.',empresa:'Falta o nome da empresa.',email:'Falta o seu email.',telefone:'Falta o seu telefone.'}[c.id];
+    if(!v) msg={nome:'Falta o seu nome.',empresa:'Falta o nome da empresa.',email:'Falta o seu email.',telefone:'Falta o seu telefone.',vende:'Falta dizer a quem vende.',investimento:'Falta dizer quanto investe.'}[c.id];
     else if(c.id==='email'&&v.indexOf('@')<0) msg='Falta o @ no email.';
     else if(c.id==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg='Falta o final do email, por exemplo .pt ou .com.';
     else if(c.id==='telefone'&&v.replace(/\D/g,'').length<9) msg='O telefone tem menos de 9 algarismos.';
     er.textContent=msg||er.textContent;c.parentNode.classList.toggle('mau',!!msg);c.setAttribute('aria-invalid',msg?'true':'false');
     return !msg;
   }
-  var campos=[f.nome,f.empresa,f.email,f.telefone],btn=f.querySelector('button');
-  campos.forEach(function(c){c.addEventListener('blur',function(){if(c.value)ver(c);});});
+  var campos=[f.nome,f.empresa,f.email,f.telefone,f.vende,f.investimento],btn=f.querySelector('button');
+  campos.forEach(function(c){c.addEventListener(c.tagName==='SELECT'?'change':'blur',function(){if(c.value)ver(c);});});
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
     var maus=campos.filter(function(c){return !ver(c);});
     if(maus.length){maus[0].focus();return;}
     btn.disabled=true;btn.textContent='A enviar...';
     var q=new URLSearchParams(location.search);
-    var d={nome:f.nome.value.trim(),empresa:f.empresa.value.trim(),email:f.email.value.trim(),telefone:f.telefone.value.trim(),cx_ref:f.cx_ref.value,page:location.pathname,source:'LP Geração de reuniões'};
+    var d={nome:f.nome.value.trim(),empresa:f.empresa.value.trim(),email:f.email.value.trim(),telefone:f.telefone.value.trim(),website:f.website.value.trim(),vende:f.vende.value,investimento:f.investimento.value,mensagem:f.mensagem.value.trim(),cx_ref:f.cx_ref.value,page:location.pathname,source:'LP Geração de reuniões'};
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','gbraid','wbraid'].forEach(function(k){if(q.get(k))d[k]=q.get(k);});
     function segue(){location.href='/10reunioes-marcar/';}
     var id=window.vloomFb.id();

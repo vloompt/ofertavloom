@@ -54,6 +54,9 @@ module.exports = async function handler(req, res) {
   const email = (b.email || '').trim();
   const phone = (b.phone || b.telefone || '').trim();
   const empresa = (b.empresa || b.companyName || '').trim();
+  // Respostas do formulário grande (/geracao-de-reunioes/). A /10reunioes/ não as manda.
+  const respostas = [['Site', b.website], ['Vende', b.vende], ['Investe em publicidade', b.investimento], ['Quer vender mais', b.mensagem]]
+    .map(([k, v]) => [k, String(v || '').trim().slice(0, 1500)]).filter(([, v]) => v);
   if (!email && !phone) return res.status(400).json({ ok: false, error: 'sem contacto' });
 
   const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'gbraid', 'wbraid']
@@ -91,6 +94,7 @@ module.exports = async function handler(req, res) {
     const nota = [
       'Candidatura da LP 10 reuniões (setup uma vez, mensalidade às 10 reuniões realizadas).',
       empresa ? `Empresa: ${empresa}` : '',
+      ...respostas.map(([k, v]) => `${k}: ${v}`),
       utm ? `Campanha: ${utm}` : '',
       b.page ? `Página: ${b.page}` : '',
     ].filter(Boolean).join('\n');
@@ -124,6 +128,7 @@ module.exports = async function handler(req, res) {
         const html = `<p><b>Candidatura nova — 10 reuniões</b></p>
 <p>Nome: ${esc(nome) || '—'}<br>Empresa: ${esc(empresa) || '—'}<br>
 Email: ${esc(email) || '—'}<br>Telefone: ${esc(phone) || '—'}</p>
+${respostas.length ? `<p>${respostas.map(([k, v]) => `${k}: ${esc(v)}`).join('<br>')}</p>` : ''}
 ${utm ? `<p>Campanha: ${esc(utm)}</p>` : ''}`;
         const envio = await ghlEmail(headers, tId, `Candidatura 10 reuniões — ${nome || email || phone}`, html);
         aviso = { para: AVISO_INTERNO, ...envio };
