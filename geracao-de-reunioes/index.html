@@ -158,7 +158,7 @@ footer .leg{margin-left:auto}
 @media(max-width:760px){
 }
 @media(max-width:640px){
-  body{font-size:16.5px;padding-bottom:84px}
+  body{font-size:16.5px}
   section{padding:56px 0}.wrap{padding:0 20px}
   .hd{height:64px}.hd .lg{height:28px}
   .faixa{padding:30px 0 32px}.topo{margin-top:20px;font-size:14px}.topo img{width:40px;height:40px}
@@ -169,6 +169,8 @@ footer .leg{margin-left:auto}
   .cta{gap:28px;margin-top:34px}.cta .bob{width:calc(100% - 7px);padding:24px 10px;font-size:16px;gap:11px;white-space:nowrap}form .bob{font-size:14px;gap:9px;padding:22px 6px;letter-spacing:0;white-space:nowrap}
   .voz{flex-basis:100%}.voz,.dep .cx{padding:24px 22px 20px}.voz blockquote,.dep blockquote{font-size:18px}.asp{top:22px;right:20px;width:38px;height:29px}.deps{gap:24px}
   footer .leg{margin-left:0}
+  /* o espaco para o botao preso fica dentro do rodape, senao sobra uma barra branca no fim */
+  footer{padding-bottom:calc(34px + 84px + env(safe-area-inset-bottom))}
   .fixo{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--regua);padding:10px 14px calc(14px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .2s}
   .fixo.on{transform:none}
   .fixo .bob{width:calc(100% - 4px);padding:16px 10px;font-size:15.5px;gap:10px;box-shadow:4px 4px 0 var(--tinta)}
