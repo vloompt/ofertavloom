@@ -173,6 +173,8 @@ footer .leg{margin-left:auto}
   footer{padding-bottom:calc(34px + 84px + env(safe-area-inset-bottom))}
   .fixo{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--regua);padding:10px 14px calc(14px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .2s}
   .fixo.on{transform:none}
+  .no-fim .fixo{background:#1b1740;border-top-color:#1b1740}.no-fim .fixo .bob{box-shadow:none}
+  html.no-fim{background:#1b1740}
   .fixo .bob{width:calc(100% - 4px);padding:16px 10px;font-size:15.5px;gap:10px;box-shadow:4px 4px 0 var(--tinta)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.bob,.bob::after,.bob svg{animation:none}}
@@ -490,6 +492,7 @@ window.vloomFb={
     var topo=document.querySelector('.faixa'),vis={topo:true,form:false};
     var ob=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target===f?'form':'topo']=e.isIntersecting;});fixo.classList.toggle('on',!vis.topo&&!vis.form);});
     ob.observe(topo);ob.observe(f);
+    new IntersectionObserver(function(es){document.documentElement.classList.toggle('no-fim',es[0].isIntersecting);},{rootMargin:'0px 0px -90px 0px'}).observe(document.querySelector('footer'));
   }
 
   function ver(c){
