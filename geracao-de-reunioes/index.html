@@ -425,7 +425,7 @@ window.vloomFb={
 </div></section>
 
 <section id="marcar"><div class="wrap">
-  <form id="formulario" action="/10reunioes-marcar/" method="post" novalidate>
+  <form id="formulario" action="/geracao-de-reunioes/marcar/" method="post" novalidate>
     <div class="lado">
       <h2>Marque a sua reunião grátis de 15 minutos</h2>
       <p class="sub">Por videochamada, mostramos-lhe como podemos encher a sua agenda de reuniões com potenciais clientes.</p>
@@ -517,7 +517,7 @@ window.vloomFb={
     var q=new URLSearchParams(location.search);
     var d={nome:f.nome.value.trim(),empresa:f.empresa.value.trim(),email:f.email.value.trim(),telefone:f.telefone.value.trim(),website:f.website.value.trim(),vende:f.vende.value,investimento:f.investimento.value,mensagem:f.mensagem.value.trim(),cx_ref:f.cx_ref.value,page:location.pathname,source:'LP Geração de reuniões'};
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','gbraid','wbraid'].forEach(function(k){if(q.get(k))d[k]=q.get(k);});
-    var foi=false;function segue(){if(foi)return;foi=true;location.href='/10reunioes-marcar/';}
+    var foi=false;function segue(){if(foi)return;foi=true;location.href='/geracao-de-reunioes/marcar/';}
     var id=window.vloomFb.id();
     fetch('/api/lead-10reunioes/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().catch(function(){return null;});})
