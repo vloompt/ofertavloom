@@ -5,6 +5,24 @@
 const GHL = 'https://services.leadconnectorhq.com';
 const ORIGENS_OK = ['https://vloom.pt', 'https://www.vloom.pt'];
 const TAG = 'newsletter-blogue';
+const espera = ms => new Promise(r => setTimeout(r, ms));
+
+// A conta cria sozinha um cartão em Venda › Chegada de Lead por cada contacto novo. Quem só quer a newsletter não é um lead:
+// tira-se esse cartão, e só esse (contacto acabado de criar aqui, funil Venda, etapa Chegada de Lead, aberto, com minutos de vida).
+async function limparCartao(pede, headers, locationId, id) {
+  const venda = (await pede(`/opportunities/pipelines?locationId=${locationId}`)).pipelines.find(p => p.name.trim() === 'Venda');
+  const etapa = venda?.stages.find(s => s.name.trim() === 'Chegada de Lead');
+  if (!etapa) return console.error('newsletter-blogue: funil Venda ou etapa Chegada de Lead não encontrados');
+  for (let i = 0; i < 10; i++) {
+    await espera(2000);
+    const o = ((await pede(`/opportunities/search?location_id=${locationId}&contact_id=${id}`)).opportunities || []).find(x =>
+      x.contactId === id && x.pipelineId === venda.id && x.pipelineStageId === etapa.id && x.status === 'open' && Date.now() - Date.parse(x.createdAt) < 5 * 60e3);
+    if (!o) continue;
+    const r = await fetch(`${GHL}/opportunities/${o.id}`, { method: 'DELETE', headers });
+    return console.log('newsletter-blogue: cartão', o.id, r.status);
+  }
+  console.log('newsletter-blogue: nenhum cartão apareceu para', id);
+}
 
 module.exports = async function handler(req, res) {
   const o = req.headers.origin || '';
@@ -37,7 +55,11 @@ module.exports = async function handler(req, res) {
     if (!id) throw new Error('sem contacto');
     await pede(`/contacts/${id}/tags`, { tags: [TAG] });
     await pede(`/contacts/${id}/notes`, { body: `Inscreveu-se na newsletter no blogue.\nNome que deixou: ${nome}\nArtigo: ${pagina}` }).catch(() => {});
-    return res.status(200).json({ ok: true, novo });
+    // A resposta segue já (o pop-up lê só o estado 200) e a limpeza corre antes de fechar a ligação.
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.write(JSON.stringify({ ok: true, novo }));
+    if (novo) await limparCartao(pede, headers, locationId, id).catch(e => console.error('newsletter-blogue limpeza', String(e)));
+    return res.end();
   } catch (e) {
     console.error('newsletter-blogue', String(e));
     return res.status(502).json({ ok: false });
